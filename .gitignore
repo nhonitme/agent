@@ -1,1 +1,31 @@
-agent/agent_20260916_v1.zip
+# SVN
+.svn/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+
+# Build
+build/
+dist/
+
+# Binary
+*.exe
+*.zip
+*.rar
+*.7z
+
+# IDE
+.vs/
+.vscode/
+.idea/
+
+# Temporary
+*.log
+*.tmp
+
+# Incorrect filename
+.gitignoregit
