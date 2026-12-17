@@ -1,51 +1,701 @@
-2026-10-23 09:26:50 [INFO] =======================================================
-2026-10-23 09:26:50 [INFO] AMnote GDT
-2026-10-23 09:26:50 [INFO]   Port          : 8099
-2026-10-23 09:26:50 [INFO]   Max concurrent: 10
-2026-10-23 09:26:50 [INFO]   Detail workers: 5
-2026-10-23 09:26:50 [INFO]   Detail retries: 2 attempts, 8.0s timeout
-2026-10-23 09:26:50 [INFO]   GDT page size : 15
-2026-10-23 09:26:50 [INFO]   Max HTTP      : 10
-2026-10-23 09:26:50 [INFO]   Log file      : D:\AMNOTE\GDTToolpass\GDTToolGit\agent\dist\win7-win11-x64\agent.log
-2026-10-23 09:26:50 [INFO] =======================================================
-2026-10-23 09:26:50 [INFO] Agent sẵn sàng tại http://127.0.0.1:8099
-2026-10-23 09:26:50 [INFO] System tray icon đã khởi động
-2026-10-23 09:27:00 [INFO] [user:1d789ad66bcf] Đăng nhập GDT OK (lần 1)
-2026-10-23 09:27:14 [WARNING] [user:1d789ad66bcf] GDT GET lỗi RequestException (lần 1/3): Failed to perform, curl: (28) Operation too slow. Less than 1 bytes/sec transferred the last 10 seconds. See https://curl.se/libcurl/c/libcurl-errors.html first for more details.
-2026-10-23 09:27:25 [WARNING] [user:1d789ad66bcf] GDT GET lỗi RequestException (lần 2/3): Failed to perform, curl: (28) Operation too slow. Less than 1 bytes/sec transferred the last 10 seconds. See https://curl.se/libcurl/c/libcurl-errors.html first for more details.
-2026-10-23 09:27:37 [WARNING] [user:1d789ad66bcf] GDT GET lỗi RequestException (lần 3/3): Failed to perform, curl: (28) Operation too slow. Less than 1 bytes/sec transferred the last 10 seconds. See https://curl.se/libcurl/c/libcurl-errors.html first for more details.
-2026-10-23 09:27:37 [ERROR] [user:1d789ad66bcf] GDT lỗi kết nối danh sách [mua vào - máy tính tiền] trang 1 sau 3 lần thử: Kết nối thuế thất bại sau 3 lần thử: Failed to perform, curl: (28) Operation too slow. Less than 1 bytes/sec transferred the last 10 seconds. See https://curl.se/libcurl/c/libcurl-errors.html first for more details.
-2026-10-23 09:27:37 [WARNING] [user:1d789ad66bcf] Bỏ qua nguồn máy tính tiền 3/3 [mua vào - máy tính tiền] sau 3 lần thử lỗi kết nối, tiếp tục: Kết nối thuế thất bại sau 3 lần thử: Failed to perform, curl: (28) Operation too slow. Less than 1 bytes/sec transferred the last 10 seconds. See https://curl.se/libcurl/c/libcurl-errors.html first for more details.
-2026-10-23 09:27:37 [INFO] [user:1d789ad66bcf] fetch-invoice-list hoàn thành: 50 HĐ 20261001→20261031
-2026-10-23 09:39:00 [WARNING] [user:1d789ad66bcf] GDT GET lỗi RequestException (lần 1/3): Failed to perform, curl: (28) Operation too slow. Less than 1 bytes/sec transferred the last 10 seconds. See https://curl.se/libcurl/c/libcurl-errors.html first for more details.
-2026-10-23 09:39:11 [WARNING] [user:1d789ad66bcf] GDT GET lỗi RequestException (lần 2/3): Failed to perform, curl: (28) Operation too slow. Less than 1 bytes/sec transferred the last 10 seconds. See https://curl.se/libcurl/c/libcurl-errors.html first for more details.
-2026-10-23 09:39:23 [WARNING] [user:1d789ad66bcf] GDT GET lỗi RequestException (lần 3/3): Failed to perform, curl: (28) Operation too slow. Less than 1 bytes/sec transferred the last 10 seconds. See https://curl.se/libcurl/c/libcurl-errors.html first for more details.
-2026-10-23 09:39:23 [ERROR] [user:1d789ad66bcf] GDT lỗi kết nối danh sách [mua vào - máy tính tiền] trang 1 sau 3 lần thử: Kết nối thuế thất bại sau 3 lần thử: Failed to perform, curl: (28) Operation too slow. Less than 1 bytes/sec transferred the last 10 seconds. See https://curl.se/libcurl/c/libcurl-errors.html first for more details.
-2026-10-23 09:39:23 [WARNING] [user:1d789ad66bcf] Bỏ qua nguồn máy tính tiền 3/3 [mua vào - máy tính tiền] sau 3 lần thử lỗi kết nối, tiếp tục: Kết nối thuế thất bại sau 3 lần thử: Failed to perform, curl: (28) Operation too slow. Less than 1 bytes/sec transferred the last 10 seconds. See https://curl.se/libcurl/c/libcurl-errors.html first for more details.
-2026-10-23 09:39:23 [INFO] [user:1d789ad66bcf] fetch-invoice-list hoàn thành: 50 HĐ 20261001→20261031
-2026-10-23 09:48:25 [INFO] =======================================================
-2026-10-23 09:48:25 [INFO] AMnote GDT
-2026-10-23 09:48:25 [INFO]   Port          : 8099
-2026-10-23 09:48:25 [INFO]   Max concurrent: 10
-2026-10-23 09:48:25 [INFO]   Detail workers: 5
-2026-10-23 09:48:25 [INFO]   Detail retries: 2 attempts, 8.0s timeout
-2026-10-23 09:48:25 [INFO]   GDT page size : 15
-2026-10-23 09:48:25 [INFO]   Max HTTP      : 10
-2026-10-23 09:48:25 [INFO]   Log file      : D:\AMNOTE\GDTToolpass\GDTToolGit\agent\dist\win7-win11-x64\agent.log
-2026-10-23 09:48:25 [INFO] =======================================================
-2026-10-23 09:48:25 [INFO] Agent sẵn sàng tại http://127.0.0.1:8099
-2026-10-23 09:48:25 [INFO] System tray icon đã khởi động
-2026-10-23 09:49:32 [WARNING] [user:b8c1d074941c] Captcha sai, thử lại 1/5...
-2026-10-23 09:49:33 [INFO] [user:b8c1d074941c] Đăng nhập GDT OK (lần 2)
-2026-10-23 09:49:45 [WARNING] [user:b8c1d074941c] GDT GET lỗi RequestException (lần 1/3): Failed to perform, curl: (28) Operation too slow. Less than 1 bytes/sec transferred the last 10 seconds. See https://curl.se/libcurl/c/libcurl-errors.html first for more details.
-2026-10-23 09:49:56 [WARNING] [user:b8c1d074941c] GDT GET lỗi RequestException (lần 2/3): Failed to perform, curl: (28) Operation too slow. Less than 1 bytes/sec transferred the last 10 seconds. See https://curl.se/libcurl/c/libcurl-errors.html first for more details.
-2026-10-23 09:50:08 [WARNING] [user:b8c1d074941c] GDT GET lỗi RequestException (lần 3/3): Failed to perform, curl: (28) Operation too slow. Less than 1 bytes/sec transferred the last 10 seconds. See https://curl.se/libcurl/c/libcurl-errors.html first for more details.
-2026-10-23 09:50:08 [ERROR] [user:b8c1d074941c] GDT lỗi kết nối danh sách [bán ra - máy tính tiền] trang 1 sau 3 lần thử: Kết nối thuế thất bại sau 3 lần thử: Failed to perform, curl: (28) Operation too slow. Less than 1 bytes/sec transferred the last 10 seconds. See https://curl.se/libcurl/c/libcurl-errors.html first for more details.
-2026-10-23 09:50:08 [WARNING] [user:b8c1d074941c] Bỏ qua nguồn máy tính tiền 2/2 [bán ra - máy tính tiền] sau 3 lần thử lỗi kết nối, tiếp tục: Kết nối thuế thất bại sau 3 lần thử: Failed to perform, curl: (28) Operation too slow. Less than 1 bytes/sec transferred the last 10 seconds. See https://curl.se/libcurl/c/libcurl-errors.html first for more details.
-2026-10-23 09:50:08 [INFO] [user:b8c1d074941c] fetch-invoice-list hoàn thành: 0 HĐ 20261023→20261031
-2026-10-23 09:50:54 [WARNING] [user:b8c1d074941c] GDT GET lỗi RequestException (lần 1/3): Failed to perform, curl: (28) Operation too slow. Less than 1 bytes/sec transferred the last 10 seconds. See https://curl.se/libcurl/c/libcurl-errors.html first for more details.
-2026-10-23 09:50:55 [WARNING] [user:b8c1d074941c] GDT GET lỗi HTTPError (lần 2/3): HTTP Error 500: 
-2026-10-23 09:51:07 [WARNING] [user:b8c1d074941c] GDT GET lỗi RequestException (lần 3/3): Failed to perform, curl: (28) Operation too slow. Less than 1 bytes/sec transferred the last 10 seconds. See https://curl.se/libcurl/c/libcurl-errors.html first for more details.
-2026-10-23 09:51:07 [ERROR] [user:b8c1d074941c] GDT lỗi kết nối danh sách [mua vào - máy tính tiền] trang 1 sau 3 lần thử: Kết nối thuế thất bại sau 3 lần thử: Failed to perform, curl: (28) Operation too slow. Less than 1 bytes/sec transferred the last 10 seconds. See https://curl.se/libcurl/c/libcurl-errors.html first for more details.
-2026-10-23 09:51:07 [WARNING] [user:b8c1d074941c] Bỏ qua nguồn máy tính tiền 3/3 [mua vào - máy tính tiền] sau 3 lần thử lỗi kết nối, tiếp tục: Kết nối thuế thất bại sau 3 lần thử: Failed to perform, curl: (28) Operation too slow. Less than 1 bytes/sec transferred the last 10 seconds. See https://curl.se/libcurl/c/libcurl-errors.html first for more details.
-2026-10-23 09:51:07 [INFO] [user:b8c1d074941c] fetch-invoice-list hoàn thành: 0 HĐ 20261023→20261031
+2026-12-16 17:04:15 [INFO] =======================================================
+2026-12-16 17:04:15 [INFO] AMnote GDT
+2026-12-16 17:04:15 [INFO]   Version       : 1.1.4 (MTT keep partial pages; captcha 5 retries/page; 5s pacing; IPv4 resolve)
+2026-12-16 17:04:15 [DEBUG] Server loop=2574509343792 thread=agent-server
+2026-12-16 17:04:15 [INFO]   Port          : 8099
+2026-12-16 17:04:15 [INFO]   Max concurrent: 10
+2026-12-16 17:04:15 [INFO]   Detail workers: 3
+2026-12-16 17:04:15 [INFO]   Detail retries: 2 attempts, timeout=tắt (chờ GDT)
+2026-12-16 17:04:15 [INFO]   GDT page size : 30
+2026-12-16 17:04:15 [INFO]   Max HTTP      : 10
+2026-12-16 17:04:15 [INFO]   GDT CA bundle : D:\AMNOTE\GDTToolpass\GDTToolGit\agent\dist\win7-win11-x64\gdt_ca_bundle.pem
+2026-12-16 17:04:15 [INFO]   Log file      : D:\AMNOTE\GDTToolpass\GDTToolGit\agent\dist\win7-win11-x64\agent.log
+2026-12-16 17:04:15 [INFO] =======================================================
+2026-12-16 17:04:15 [INFO] Agent sẵn sàng tại http://127.0.0.1:8099
+2026-12-16 17:04:15 [INFO] System tray icon đã khởi động
+2026-12-16 17:04:27 [ERROR] Exception in callback _ProactorBasePipeTransport._call_connection_lost(None)
+handle: <Handle _ProactorBasePipeTransport._call_connection_lost(None)>
+Traceback (most recent call last):
+  File "asyncio\events.py", line 81, in _run
+  File "asyncio\proactor_events.py", line 162, in _call_connection_lost
+ConnectionResetError: [WinError 10054] An existing connection was forcibly closed by the remote host
+2026-12-16 17:04:28 [ERROR] Exception in callback _ProactorBasePipeTransport._call_connection_lost(None)
+handle: <Handle _ProactorBasePipeTransport._call_connection_lost(None)>
+Traceback (most recent call last):
+  File "asyncio\events.py", line 81, in _run
+  File "asyncio\proactor_events.py", line 162, in _call_connection_lost
+ConnectionResetError: [WinError 10054] An existing connection was forcibly closed by the remote host
+2026-12-16 17:05:37 [INFO] =======================================================
+2026-12-16 17:05:37 [INFO] AMnote GDT
+2026-12-16 17:05:37 [INFO]   Version       : 1.1.4 (MTT keep partial pages; captcha 5 retries/page; 5s pacing; IPv4 resolve)
+2026-12-16 17:05:37 [DEBUG] Server loop=2626174525504 thread=agent-server
+2026-12-16 17:05:37 [INFO]   Port          : 8099
+2026-12-16 17:05:37 [INFO]   Max concurrent: 10
+2026-12-16 17:05:37 [INFO]   Detail workers: 3
+2026-12-16 17:05:37 [INFO]   Detail retries: 2 attempts, timeout=tắt (chờ GDT)
+2026-12-16 17:05:37 [INFO]   GDT page size : 30
+2026-12-16 17:05:37 [INFO]   Max HTTP      : 10
+2026-12-16 17:05:37 [INFO]   GDT CA bundle : D:\AMNOTE\GDTToolpass\GDTToolGit\agent\dist\win7-win11-x64\gdt_ca_bundle.pem
+2026-12-16 17:05:37 [INFO]   Log file      : D:\AMNOTE\GDTToolpass\GDTToolGit\agent\dist\win7-win11-x64\agent.log
+2026-12-16 17:05:37 [INFO] =======================================================
+2026-12-16 17:05:37 [INFO] Agent sẵn sàng tại http://127.0.0.1:8099
+2026-12-16 17:05:37 [INFO] System tray icon đã khởi động
+2026-12-16 17:05:48 [ERROR] Exception in callback _ProactorBasePipeTransport._call_connection_lost(None)
+handle: <Handle _ProactorBasePipeTransport._call_connection_lost(None)>
+Traceback (most recent call last):
+  File "asyncio\events.py", line 81, in _run
+  File "asyncio\proactor_events.py", line 162, in _call_connection_lost
+ConnectionResetError: [WinError 10054] An existing connection was forcibly closed by the remote host
+2026-12-16 17:07:26 [DEBUG] [user:1d789ad66bcf] Đăng nhập lấy token mới
+2026-12-16 17:07:26 [DEBUG] GDT chờ lượt request 4.844s
+2026-12-16 17:07:31 [DEBUG] GDT CAPTCHA HTTP 200
+2026-12-16 17:07:31 [DEBUG] GDT CAPTCHA sẵn sàng: có key=True, số ký tự=6
+2026-12-16 17:07:31 [DEBUG] GDT chờ lượt request 4.906s
+2026-12-16 17:07:36 [DEBUG] [user:1d789ad66bcf] Authenticate lần 1/5 HTTP 401 message=Mã captcha không đúng.
+2026-12-16 17:07:36 [WARNING] [user:1d789ad66bcf] Captcha sai, thử lại 1/5...
+2026-12-16 17:07:36 [DEBUG] GDT chờ lượt request 4.906s
+2026-12-16 17:07:41 [DEBUG] GDT CAPTCHA HTTP 200
+2026-12-16 17:07:41 [DEBUG] GDT CAPTCHA sẵn sàng: có key=True, số ký tự=6
+2026-12-16 17:07:41 [DEBUG] GDT chờ lượt request 4.938s
+2026-12-16 17:07:47 [DEBUG] [user:1d789ad66bcf] Authenticate lần 2/5 HTTP 200 message=
+2026-12-16 17:07:47 [INFO] [user:1d789ad66bcf] Đăng nhập GDT OK (lần 2)
+2026-12-16 17:07:47 [DEBUG] GDT chờ lượt request 3.718s
+2026-12-16 17:07:51 [DEBUG] GDT CAPTCHA HTTP 200
+2026-12-16 17:07:51 [DEBUG] GDT CAPTCHA sẵn sàng: có key=True, số ký tự=6
+2026-12-16 17:07:51 [DEBUG] [user:1d789ad66bcf] Danh sách lần 1/3 login_round=1 CAPTCHA=True URL=https://hoadondientu.gdt.gov.vn/api/query/invoices/purchase?sort=tdlap:desc&size=30&search=tdlap=ge=01/12/2026T00:00:00;tdlap=le=16/12/2026T23:59:59;ttxly==5&ckey=<redacted>&cvalue=<redacted>
+2026-12-16 17:07:51 [DEBUG] GDT chờ lượt request 4.953s
+2026-12-16 17:07:56 [DEBUG] [33a3c114-bda0-4a88-9020-bacf3da4935e] GDT GET https://hoadondientu.gdt.gov.vn/api/query/invoices/purchase?sort=tdlap:desc&size=30&search=tdlap=ge=01/12/2026T00:00:00;tdlap=le=16/12/2026T23:59:59;ttxly==5&ckey=<redacted>&cvalue=<redacted>
+2026-12-16 17:07:56 [DEBUG] [33a3c114-bda0-4a88-9020-bacf3da4935e] GDT HTTP 200 headers sau 0.219s
+2026-12-16 17:07:56 [DEBUG] [33a3c114-bda0-4a88-9020-bacf3da4935e] GDT hoàn thành HTTP 200 sau 0.250s, bytes=91406, số HĐ=19, còn trang=False
+2026-12-16 17:07:56 [DEBUG] [user:1d789ad66bcf] Dùng token cache
+2026-12-16 17:07:56 [DEBUG] GDT chờ lượt request 4.750s
+2026-12-16 17:08:01 [DEBUG] GDT CAPTCHA HTTP 200
+2026-12-16 17:08:01 [DEBUG] GDT CAPTCHA sẵn sàng: có key=True, số ký tự=6
+2026-12-16 17:08:01 [DEBUG] [user:1d789ad66bcf] Danh sách lần 1/3 login_round=1 CAPTCHA=True URL=https://hoadondientu.gdt.gov.vn/api/query/invoices/purchase?sort=tdlap:desc&size=30&search=tdlap=ge=01/12/2026T00:00:00;tdlap=le=16/12/2026T23:59:59;ttxly==6&ckey=<redacted>&cvalue=<redacted>
+2026-12-16 17:08:01 [DEBUG] GDT chờ lượt request 4.937s
+2026-12-16 17:08:06 [DEBUG] [a67394f9-c8c0-4b2e-a6c2-20902250b0ac] GDT GET https://hoadondientu.gdt.gov.vn/api/query/invoices/purchase?sort=tdlap:desc&size=30&search=tdlap=ge=01/12/2026T00:00:00;tdlap=le=16/12/2026T23:59:59;ttxly==6&ckey=<redacted>&cvalue=<redacted>
+2026-12-16 17:08:06 [DEBUG] [a67394f9-c8c0-4b2e-a6c2-20902250b0ac] GDT HTTP 200 headers sau 0.172s
+2026-12-16 17:08:06 [DEBUG] [a67394f9-c8c0-4b2e-a6c2-20902250b0ac] GDT hoàn thành HTTP 200 sau 0.188s, bytes=68058, số HĐ=23, còn trang=False
+2026-12-16 17:08:06 [DEBUG] [user:1d789ad66bcf] Dùng token cache
+2026-12-16 17:08:06 [DEBUG] GDT chờ lượt request 4.812s
+2026-12-16 17:08:11 [DEBUG] GDT CAPTCHA HTTP 200
+2026-12-16 17:08:11 [DEBUG] GDT CAPTCHA sẵn sàng: có key=True, số ký tự=6
+2026-12-16 17:08:11 [DEBUG] [user:1d789ad66bcf] Danh sách lần 1/5 login_round=1 CAPTCHA=True URL=https://hoadondientu.gdt.gov.vn/api/sco-query/invoices/purchase?sort=tdlap:desc&size=30&search=tdlap=ge=01/12/2026T00:00:00;tdlap=le=10/12/2026T23:59:59;ttxly==8&ckey=<redacted>&cvalue=<redacted>
+2026-12-16 17:08:11 [DEBUG] GDT chờ lượt request 4.938s
+2026-12-16 17:08:16 [DEBUG] [f1fed83f-a2b6-4d65-b4e6-f3e723d2d525] GDT GET https://hoadondientu.gdt.gov.vn/api/sco-query/invoices/purchase?sort=tdlap:desc&size=30&search=tdlap=ge=01/12/2026T00:00:00;tdlap=le=10/12/2026T23:59:59;ttxly==8&ckey=<redacted>&cvalue=<redacted>
+2026-12-16 17:08:16 [DEBUG] [f1fed83f-a2b6-4d65-b4e6-f3e723d2d525] GDT HTTP 200 headers sau 0.250s
+2026-12-16 17:08:16 [DEBUG] [f1fed83f-a2b6-4d65-b4e6-f3e723d2d525] GDT hoàn thành HTTP 200 sau 0.265s, bytes=80975, số HĐ=19, còn trang=False
+2026-12-16 17:08:16 [DEBUG] [user:1d789ad66bcf] Dùng token cache
+2026-12-16 17:08:16 [DEBUG] GDT chờ lượt request 4.735s
+2026-12-16 17:08:21 [DEBUG] GDT CAPTCHA HTTP 200
+2026-12-16 17:08:21 [DEBUG] GDT CAPTCHA sẵn sàng: có key=True, số ký tự=6
+2026-12-16 17:08:21 [DEBUG] [user:1d789ad66bcf] Danh sách lần 1/5 login_round=1 CAPTCHA=True URL=https://hoadondientu.gdt.gov.vn/api/sco-query/invoices/purchase?sort=tdlap:desc&size=30&search=tdlap=ge=11/12/2026T00:00:00;tdlap=le=16/12/2026T23:59:59;ttxly==8&ckey=<redacted>&cvalue=<redacted>
+2026-12-16 17:08:21 [DEBUG] GDT chờ lượt request 4.938s
+2026-12-16 17:08:26 [DEBUG] [84f125db-85c8-4a00-8438-72d9e2de1490] GDT GET https://hoadondientu.gdt.gov.vn/api/sco-query/invoices/purchase?sort=tdlap:desc&size=30&search=tdlap=ge=11/12/2026T00:00:00;tdlap=le=16/12/2026T23:59:59;ttxly==8&ckey=<redacted>&cvalue=<redacted>
+2026-12-16 17:08:27 [DEBUG] [84f125db-85c8-4a00-8438-72d9e2de1490] GDT HTTP 200 headers sau 1.094s
+2026-12-16 17:08:27 [DEBUG] [84f125db-85c8-4a00-8438-72d9e2de1490] GDT hoàn thành HTTP 200 sau 1.109s, bytes=100041, số HĐ=16, còn trang=False
+2026-12-16 17:08:27 [INFO] [user:1d789ad66bcf] fetch-invoice-list hoàn thành: 77 HĐ 20261201→20261216
+2026-12-16 17:08:41 [DEBUG] [user:1d789ad66bcf] Dùng token cache
+2026-12-16 17:08:41 [DEBUG] [user:1d789ad66bcf] Detail lần 1/2 login_round=1 URL=https://hoadondientu.gdt.gov.vn/api/query/invoices/detail?nbmst=0105981783&khhdon=C26TAA&shdon=1413&khmshdon=2
+2026-12-16 17:08:41 [DEBUG] [3e466818-08a3-48d2-bbbd-c4c8ab1ef2a0] GDT GET https://hoadondientu.gdt.gov.vn/api/query/invoices/detail?nbmst=0105981783&khhdon=C26TAA&shdon=1413&khmshdon=2
+2026-12-16 17:08:41 [DEBUG] [user:1d789ad66bcf] Dùng token cache
+2026-12-16 17:08:41 [DEBUG] [user:1d789ad66bcf] Detail lần 1/2 login_round=1 URL=https://hoadondientu.gdt.gov.vn/api/query/invoices/detail?nbmst=0312228994&khhdon=C26THY&shdon=385&khmshdon=1
+2026-12-16 17:08:41 [DEBUG] GDT chờ lượt request 5.000s
+2026-12-16 17:08:41 [DEBUG] [user:1d789ad66bcf] Dùng token cache
+2026-12-16 17:08:41 [DEBUG] [user:1d789ad66bcf] Detail lần 1/2 login_round=1 URL=https://hoadondientu.gdt.gov.vn/api/query/invoices/detail?nbmst=0318465328&khhdon=C26TTL&shdon=6049&khmshdon=1
+2026-12-16 17:08:41 [DEBUG] [3e466818-08a3-48d2-bbbd-c4c8ab1ef2a0] GDT HTTP 200 headers sau 0.640s
+2026-12-16 17:08:41 [DEBUG] [3e466818-08a3-48d2-bbbd-c4c8ab1ef2a0] GDT hoàn thành HTTP 200 sau 0.640s, bytes=6714, số HĐ=-, còn trang=False
+2026-12-16 17:08:41 [DEBUG] [user:1d789ad66bcf] Detail 1/74 HĐ=C26TAA-1413 kết quả=OK
+2026-12-16 17:08:41 [DEBUG] [user:1d789ad66bcf] Dùng token cache
+2026-12-16 17:08:41 [DEBUG] [user:1d789ad66bcf] Detail lần 1/2 login_round=1 URL=https://hoadondientu.gdt.gov.vn/api/query/invoices/detail?nbmst=0309905780&khhdon=C26TDD&shdon=916&khmshdon=1
+2026-12-16 17:08:46 [DEBUG] [d82e6a7d-2860-41d4-ac62-16a43a275119] GDT GET https://hoadondientu.gdt.gov.vn/api/query/invoices/detail?nbmst=0312228994&khhdon=C26THY&shdon=385&khmshdon=1
+2026-12-16 17:08:46 [DEBUG] GDT chờ lượt request 5.000s
+2026-12-16 17:08:47 [DEBUG] [d82e6a7d-2860-41d4-ac62-16a43a275119] GDT HTTP 200 headers sau 0.750s
+2026-12-16 17:08:47 [DEBUG] [d82e6a7d-2860-41d4-ac62-16a43a275119] GDT hoàn thành HTTP 200 sau 0.750s, bytes=9077, số HĐ=-, còn trang=False
+2026-12-16 17:08:47 [DEBUG] [user:1d789ad66bcf] Detail 2/74 HĐ=C26THY-385 kết quả=OK
+2026-12-16 17:08:47 [DEBUG] [user:1d789ad66bcf] Dùng token cache
+2026-12-16 17:08:47 [DEBUG] [user:1d789ad66bcf] Detail lần 1/2 login_round=1 URL=https://hoadondientu.gdt.gov.vn/api/query/invoices/detail?nbmst=0311916028&khhdon=C26THA&shdon=521&khmshdon=1
+2026-12-16 17:08:51 [DEBUG] [4d4ec3f6-1052-4481-9f89-49b79c5f995f] GDT GET https://hoadondientu.gdt.gov.vn/api/query/invoices/detail?nbmst=0318465328&khhdon=C26TTL&shdon=6049&khmshdon=1
+2026-12-16 17:08:51 [DEBUG] GDT chờ lượt request 5.000s
+2026-12-16 17:08:51 [DEBUG] [4d4ec3f6-1052-4481-9f89-49b79c5f995f] GDT HTTP 200 headers sau 0.219s
+2026-12-16 17:08:51 [DEBUG] [4d4ec3f6-1052-4481-9f89-49b79c5f995f] GDT hoàn thành HTTP 200 sau 0.219s, bytes=5235, số HĐ=-, còn trang=False
+2026-12-16 17:08:51 [DEBUG] [user:1d789ad66bcf] Detail 3/74 HĐ=C26TTL-6049 kết quả=OK
+2026-12-16 17:08:51 [DEBUG] [user:1d789ad66bcf] Dùng token cache
+2026-12-16 17:08:51 [DEBUG] [user:1d789ad66bcf] Detail lần 1/2 login_round=1 URL=https://hoadondientu.gdt.gov.vn/api/query/invoices/detail?nbmst=0312650437&khhdon=C26TAY&shdon=687371&khmshdon=1
+2026-12-16 17:08:56 [DEBUG] [d2c95b57-9f34-4d6d-858d-7ea899c10611] GDT GET https://hoadondientu.gdt.gov.vn/api/query/invoices/detail?nbmst=0309905780&khhdon=C26TDD&shdon=916&khmshdon=1
+2026-12-16 17:08:56 [DEBUG] GDT chờ lượt request 5.000s
+2026-12-16 17:08:57 [DEBUG] [d2c95b57-9f34-4d6d-858d-7ea899c10611] GDT HTTP 200 headers sau 1.313s
+2026-12-16 17:08:57 [DEBUG] [d2c95b57-9f34-4d6d-858d-7ea899c10611] GDT hoàn thành HTTP 200 sau 1.313s, bytes=5053, số HĐ=-, còn trang=False
+2026-12-16 17:08:57 [DEBUG] [user:1d789ad66bcf] Detail 4/74 HĐ=C26TDD-916 kết quả=OK
+2026-12-16 17:08:57 [DEBUG] [user:1d789ad66bcf] Dùng token cache
+2026-12-16 17:08:57 [DEBUG] [user:1d789ad66bcf] Detail lần 1/2 login_round=1 URL=https://hoadondientu.gdt.gov.vn/api/query/invoices/detail?nbmst=0312650437&khhdon=C26TAY&shdon=688227&khmshdon=1
+2026-12-16 17:09:01 [DEBUG] [75a6adf6-6de0-4c03-a33a-25cb8c08d980] GDT GET https://hoadondientu.gdt.gov.vn/api/query/invoices/detail?nbmst=0311916028&khhdon=C26THA&shdon=521&khmshdon=1
+2026-12-16 17:09:01 [DEBUG] GDT chờ lượt request 5.000s
+2026-12-16 17:09:01 [DEBUG] [75a6adf6-6de0-4c03-a33a-25cb8c08d980] GDT HTTP 200 headers sau 0.469s
+2026-12-16 17:09:01 [DEBUG] [75a6adf6-6de0-4c03-a33a-25cb8c08d980] GDT hoàn thành HTTP 200 sau 0.469s, bytes=6464, số HĐ=-, còn trang=False
+2026-12-16 17:09:01 [DEBUG] [user:1d789ad66bcf] Detail 5/74 HĐ=C26THA-521 kết quả=OK
+2026-12-16 17:09:01 [DEBUG] [user:1d789ad66bcf] Dùng token cache
+2026-12-16 17:09:01 [DEBUG] [user:1d789ad66bcf] Detail lần 1/2 login_round=1 URL=https://hoadondientu.gdt.gov.vn/api/query/invoices/detail?nbmst=0314631133&khhdon=C26TBA&shdon=168431&khmshdon=1
+2026-12-16 17:09:06 [DEBUG] [b67b9219-199e-481e-8ce5-412b11a64819] GDT GET https://hoadondientu.gdt.gov.vn/api/query/invoices/detail?nbmst=0312650437&khhdon=C26TAY&shdon=687371&khmshdon=1
+2026-12-16 17:09:06 [DEBUG] GDT chờ lượt request 5.000s
+2026-12-16 17:09:06 [DEBUG] [b67b9219-199e-481e-8ce5-412b11a64819] GDT HTTP 200 headers sau 0.297s
+2026-12-16 17:09:06 [DEBUG] [b67b9219-199e-481e-8ce5-412b11a64819] GDT hoàn thành HTTP 200 sau 0.297s, bytes=8246, số HĐ=-, còn trang=False
+2026-12-16 17:09:06 [DEBUG] [user:1d789ad66bcf] Detail 6/74 HĐ=C26TAY-687371 kết quả=OK
+2026-12-16 17:09:06 [DEBUG] [user:1d789ad66bcf] Dùng token cache
+2026-12-16 17:09:06 [DEBUG] [user:1d789ad66bcf] Detail lần 1/2 login_round=1 URL=https://hoadondientu.gdt.gov.vn/api/query/invoices/detail?nbmst=0310845504&khhdon=C26TYY&shdon=578&khmshdon=1
+2026-12-16 17:09:11 [DEBUG] [f3442add-5d87-4316-81b5-6e5220354fdc] GDT GET https://hoadondientu.gdt.gov.vn/api/query/invoices/detail?nbmst=0312650437&khhdon=C26TAY&shdon=688227&khmshdon=1
+2026-12-16 17:09:11 [DEBUG] GDT chờ lượt request 5.000s
+2026-12-16 17:09:11 [DEBUG] [f3442add-5d87-4316-81b5-6e5220354fdc] GDT HTTP 200 headers sau 0.172s
+2026-12-16 17:09:11 [DEBUG] [f3442add-5d87-4316-81b5-6e5220354fdc] GDT hoàn thành HTTP 200 sau 0.172s, bytes=8176, số HĐ=-, còn trang=False
+2026-12-16 17:09:11 [DEBUG] [user:1d789ad66bcf] Detail 7/74 HĐ=C26TAY-688227 kết quả=OK
+2026-12-16 17:09:11 [DEBUG] [user:1d789ad66bcf] Dùng token cache
+2026-12-16 17:09:11 [DEBUG] [user:1d789ad66bcf] Detail lần 1/2 login_round=1 URL=https://hoadondientu.gdt.gov.vn/api/query/invoices/detail?nbmst=0312270160&khhdon=C26TNC&shdon=536&khmshdon=1
+2026-12-16 17:09:16 [DEBUG] [cc06c182-35c8-4f2a-adae-f4299ce48d13] GDT GET https://hoadondientu.gdt.gov.vn/api/query/invoices/detail?nbmst=0314631133&khhdon=C26TBA&shdon=168431&khmshdon=1
+2026-12-16 17:09:16 [DEBUG] GDT chờ lượt request 5.000s
+2026-12-16 17:09:16 [DEBUG] [cc06c182-35c8-4f2a-adae-f4299ce48d13] GDT HTTP 200 headers sau 0.281s
+2026-12-16 17:09:16 [DEBUG] [cc06c182-35c8-4f2a-adae-f4299ce48d13] GDT hoàn thành HTTP 200 sau 0.281s, bytes=4971, số HĐ=-, còn trang=False
+2026-12-16 17:09:16 [DEBUG] [user:1d789ad66bcf] Detail 8/74 HĐ=C26TBA-168431 kết quả=OK
+2026-12-16 17:09:16 [DEBUG] [user:1d789ad66bcf] Dùng token cache
+2026-12-16 17:09:16 [DEBUG] [user:1d789ad66bcf] Detail lần 1/2 login_round=1 URL=https://hoadondientu.gdt.gov.vn/api/query/invoices/detail?nbmst=0318465328&khhdon=C26TTL&shdon=5945&khmshdon=1
+2026-12-16 17:09:21 [DEBUG] [5a3a0112-046a-457f-8989-66dcd4930b68] GDT GET https://hoadondientu.gdt.gov.vn/api/query/invoices/detail?nbmst=0310845504&khhdon=C26TYY&shdon=578&khmshdon=1
+2026-12-16 17:09:21 [DEBUG] GDT chờ lượt request 5.000s
+2026-12-16 17:09:21 [DEBUG] [5a3a0112-046a-457f-8989-66dcd4930b68] GDT HTTP 200 headers sau 0.171s
+2026-12-16 17:09:21 [DEBUG] [5a3a0112-046a-457f-8989-66dcd4930b68] GDT hoàn thành HTTP 200 sau 0.171s, bytes=8292, số HĐ=-, còn trang=False
+2026-12-16 17:09:21 [DEBUG] [user:1d789ad66bcf] Detail 9/74 HĐ=C26TYY-578 kết quả=OK
+2026-12-16 17:09:21 [DEBUG] [user:1d789ad66bcf] Dùng token cache
+2026-12-16 17:09:21 [DEBUG] [user:1d789ad66bcf] Detail lần 1/2 login_round=1 URL=https://hoadondientu.gdt.gov.vn/api/query/invoices/detail?nbmst=0302891320&khhdon=C26THD&shdon=3141&khmshdon=1
+2026-12-16 17:09:26 [DEBUG] [b42d960f-5afb-417e-9af7-fdebb170cdfd] GDT GET https://hoadondientu.gdt.gov.vn/api/query/invoices/detail?nbmst=0312270160&khhdon=C26TNC&shdon=536&khmshdon=1
+2026-12-16 17:09:26 [DEBUG] GDT chờ lượt request 5.000s
+2026-12-16 17:09:26 [DEBUG] [b42d960f-5afb-417e-9af7-fdebb170cdfd] GDT HTTP 200 headers sau 0.313s
+2026-12-16 17:09:26 [DEBUG] [b42d960f-5afb-417e-9af7-fdebb170cdfd] GDT hoàn thành HTTP 200 sau 0.313s, bytes=6134, số HĐ=-, còn trang=False
+2026-12-16 17:09:26 [DEBUG] [user:1d789ad66bcf] Detail 10/74 HĐ=C26TNC-536 kết quả=OK
+2026-12-16 17:09:26 [DEBUG] [user:1d789ad66bcf] Dùng token cache
+2026-12-16 17:09:26 [DEBUG] [user:1d789ad66bcf] Detail lần 1/2 login_round=1 URL=https://hoadondientu.gdt.gov.vn/api/query/invoices/detail?nbmst=0318465328&khhdon=C26TTL&shdon=5777&khmshdon=1
+2026-12-16 17:09:31 [DEBUG] [48d72039-3e1e-4f74-a1d8-4dc26816da29] GDT GET https://hoadondientu.gdt.gov.vn/api/query/invoices/detail?nbmst=0318465328&khhdon=C26TTL&shdon=5945&khmshdon=1
+2026-12-16 17:09:31 [DEBUG] GDT chờ lượt request 5.000s
+2026-12-16 17:09:31 [DEBUG] [48d72039-3e1e-4f74-a1d8-4dc26816da29] GDT HTTP 200 headers sau 0.359s
+2026-12-16 17:09:31 [DEBUG] [48d72039-3e1e-4f74-a1d8-4dc26816da29] GDT hoàn thành HTTP 200 sau 0.359s, bytes=5239, số HĐ=-, còn trang=False
+2026-12-16 17:09:31 [DEBUG] [user:1d789ad66bcf] Detail 11/74 HĐ=C26TTL-5945 kết quả=OK
+2026-12-16 17:09:31 [DEBUG] [user:1d789ad66bcf] Dùng token cache
+2026-12-16 17:09:31 [DEBUG] [user:1d789ad66bcf] Detail lần 1/2 login_round=1 URL=https://hoadondientu.gdt.gov.vn/api/query/invoices/detail?nbmst=0303091197&khhdon=C26TAA&shdon=26008&khmshdon=1
+2026-12-16 17:09:36 [DEBUG] [44b30e93-6c93-4763-bde2-afac283d181f] GDT GET https://hoadondientu.gdt.gov.vn/api/query/invoices/detail?nbmst=0302891320&khhdon=C26THD&shdon=3141&khmshdon=1
+2026-12-16 17:09:36 [DEBUG] GDT chờ lượt request 5.000s
+2026-12-16 17:09:37 [DEBUG] [44b30e93-6c93-4763-bde2-afac283d181f] GDT HTTP 200 headers sau 1.047s
+2026-12-16 17:09:37 [DEBUG] [44b30e93-6c93-4763-bde2-afac283d181f] GDT hoàn thành HTTP 200 sau 1.047s, bytes=8475, số HĐ=-, còn trang=False
+2026-12-16 17:09:37 [DEBUG] [user:1d789ad66bcf] Detail 12/74 HĐ=C26THD-3141 kết quả=OK
+2026-12-16 17:09:37 [DEBUG] [user:1d789ad66bcf] Dùng token cache
+2026-12-16 17:09:37 [DEBUG] [user:1d789ad66bcf] Detail lần 1/2 login_round=1 URL=https://hoadondientu.gdt.gov.vn/api/query/invoices/detail?nbmst=0303091197&khhdon=C26TAA&shdon=26009&khmshdon=1
+2026-12-16 17:09:41 [DEBUG] [74e9dc0b-2b87-46fa-957f-60b9956ac70b] GDT GET https://hoadondientu.gdt.gov.vn/api/query/invoices/detail?nbmst=0318465328&khhdon=C26TTL&shdon=5777&khmshdon=1
+2026-12-16 17:09:41 [DEBUG] GDT chờ lượt request 5.000s
+2026-12-16 17:09:41 [DEBUG] [74e9dc0b-2b87-46fa-957f-60b9956ac70b] GDT HTTP 200 headers sau 0.172s
+2026-12-16 17:09:41 [DEBUG] [74e9dc0b-2b87-46fa-957f-60b9956ac70b] GDT hoàn thành HTTP 200 sau 0.172s, bytes=5231, số HĐ=-, còn trang=False
+2026-12-16 17:09:41 [DEBUG] [user:1d789ad66bcf] Detail 13/74 HĐ=C26TTL-5777 kết quả=OK
+2026-12-16 17:09:41 [DEBUG] [user:1d789ad66bcf] Dùng token cache
+2026-12-16 17:09:41 [DEBUG] [user:1d789ad66bcf] Detail lần 1/2 login_round=1 URL=https://hoadondientu.gdt.gov.vn/api/query/invoices/detail?nbmst=0318465328&khhdon=C26TTL&shdon=5734&khmshdon=1
+2026-12-16 17:09:46 [DEBUG] [366c28ec-d0e0-46a9-9750-b2440acbac2b] GDT GET https://hoadondientu.gdt.gov.vn/api/query/invoices/detail?nbmst=0303091197&khhdon=C26TAA&shdon=26008&khmshdon=1
+2026-12-16 17:09:46 [DEBUG] GDT chờ lượt request 5.000s
+2026-12-16 17:09:46 [DEBUG] [366c28ec-d0e0-46a9-9750-b2440acbac2b] GDT HTTP 200 headers sau 0.234s
+2026-12-16 17:09:46 [DEBUG] [366c28ec-d0e0-46a9-9750-b2440acbac2b] GDT hoàn thành HTTP 200 sau 0.234s, bytes=5433, số HĐ=-, còn trang=False
+2026-12-16 17:09:46 [DEBUG] [user:1d789ad66bcf] Detail 14/74 HĐ=C26TAA-26008 kết quả=OK
+2026-12-16 17:09:46 [DEBUG] [user:1d789ad66bcf] Dùng token cache
+2026-12-16 17:09:46 [DEBUG] [user:1d789ad66bcf] Detail lần 1/2 login_round=1 URL=https://hoadondientu.gdt.gov.vn/api/query/invoices/detail?nbmst=0300555450&khhdon=K26TAN&shdon=2844127&khmshdon=1
+2026-12-16 17:09:51 [DEBUG] [a818ad81-e1e1-45d5-8fe8-402a2e06b2ce] GDT GET https://hoadondientu.gdt.gov.vn/api/query/invoices/detail?nbmst=0303091197&khhdon=C26TAA&shdon=26009&khmshdon=1
+2026-12-16 17:09:51 [DEBUG] GDT chờ lượt request 5.000s
+2026-12-16 17:09:51 [DEBUG] [a818ad81-e1e1-45d5-8fe8-402a2e06b2ce] GDT HTTP 200 headers sau 0.219s
+2026-12-16 17:09:51 [DEBUG] [a818ad81-e1e1-45d5-8fe8-402a2e06b2ce] GDT hoàn thành HTTP 200 sau 0.219s, bytes=6164, số HĐ=-, còn trang=False
+2026-12-16 17:09:51 [DEBUG] [user:1d789ad66bcf] Detail 15/74 HĐ=C26TAA-26009 kết quả=OK
+2026-12-16 17:09:51 [DEBUG] [user:1d789ad66bcf] Dùng token cache
+2026-12-16 17:09:51 [DEBUG] [user:1d789ad66bcf] Detail lần 1/2 login_round=1 URL=https://hoadondientu.gdt.gov.vn/api/query/invoices/detail?nbmst=0310471746&khhdon=K26TAC&shdon=27435320&khmshdon=1
+2026-12-16 17:09:56 [DEBUG] [1da1ca9c-290c-4d75-8518-3af714f783bd] GDT GET https://hoadondientu.gdt.gov.vn/api/query/invoices/detail?nbmst=0318465328&khhdon=C26TTL&shdon=5734&khmshdon=1
+2026-12-16 17:09:56 [DEBUG] GDT chờ lượt request 5.000s
+2026-12-16 17:09:56 [DEBUG] [1da1ca9c-290c-4d75-8518-3af714f783bd] GDT HTTP 200 headers sau 0.344s
+2026-12-16 17:09:56 [DEBUG] [1da1ca9c-290c-4d75-8518-3af714f783bd] GDT hoàn thành HTTP 200 sau 0.344s, bytes=5229, số HĐ=-, còn trang=False
+2026-12-16 17:09:56 [DEBUG] [user:1d789ad66bcf] Detail 16/74 HĐ=C26TTL-5734 kết quả=OK
+2026-12-16 17:09:56 [DEBUG] [user:1d789ad66bcf] Dùng token cache
+2026-12-16 17:09:56 [DEBUG] [user:1d789ad66bcf] Detail lần 1/2 login_round=1 URL=https://hoadondientu.gdt.gov.vn/api/query/invoices/detail?nbmst=0301444626&khhdon=K26TDR&shdon=99367&khmshdon=1
+2026-12-16 17:10:01 [DEBUG] [ecf35e54-6f2a-432a-8a9c-410e1f889a1f] GDT GET https://hoadondientu.gdt.gov.vn/api/query/invoices/detail?nbmst=0300555450&khhdon=K26TAN&shdon=2844127&khmshdon=1
+2026-12-16 17:10:01 [DEBUG] GDT chờ lượt request 5.000s
+2026-12-16 17:10:01 [DEBUG] [ecf35e54-6f2a-432a-8a9c-410e1f889a1f] GDT HTTP 200 headers sau 0.250s
+2026-12-16 17:10:01 [DEBUG] [ecf35e54-6f2a-432a-8a9c-410e1f889a1f] GDT hoàn thành HTTP 200 sau 0.250s, bytes=4707, số HĐ=-, còn trang=False
+2026-12-16 17:10:01 [DEBUG] [user:1d789ad66bcf] Detail 17/74 HĐ=K26TAN-2844127 kết quả=OK
+2026-12-16 17:10:01 [DEBUG] [user:1d789ad66bcf] Dùng token cache
+2026-12-16 17:10:01 [DEBUG] [user:1d789ad66bcf] Detail lần 1/2 login_round=1 URL=https://hoadondientu.gdt.gov.vn/api/query/invoices/detail?nbmst=0307382140&khhdon=K26TNT&shdon=17137&khmshdon=1
+2026-12-16 17:10:06 [DEBUG] [5d798c96-2f4c-45bd-bb05-ea20acee8424] GDT GET https://hoadondientu.gdt.gov.vn/api/query/invoices/detail?nbmst=0310471746&khhdon=K26TAC&shdon=27435320&khmshdon=1
+2026-12-16 17:10:06 [DEBUG] GDT chờ lượt request 4.984s
+2026-12-16 17:10:06 [DEBUG] [5d798c96-2f4c-45bd-bb05-ea20acee8424] GDT HTTP 200 headers sau 0.500s
+2026-12-16 17:10:06 [DEBUG] [5d798c96-2f4c-45bd-bb05-ea20acee8424] GDT hoàn thành HTTP 200 sau 0.500s, bytes=6384, số HĐ=-, còn trang=False
+2026-12-16 17:10:06 [DEBUG] [user:1d789ad66bcf] Detail 18/74 HĐ=K26TAC-27435320 kết quả=OK
+2026-12-16 17:10:06 [DEBUG] [user:1d789ad66bcf] Dùng token cache
+2026-12-16 17:10:06 [DEBUG] [user:1d789ad66bcf] Detail lần 1/2 login_round=1 URL=https://hoadondientu.gdt.gov.vn/api/query/invoices/detail?nbmst=0100686209&khhdon=K26DBK&shdon=7244189&khmshdon=1
+2026-12-16 17:10:11 [DEBUG] [feca470b-9ba1-4d8e-b5db-3959f44d2323] GDT GET https://hoadondientu.gdt.gov.vn/api/query/invoices/detail?nbmst=0301444626&khhdon=K26TDR&shdon=99367&khmshdon=1
+2026-12-16 17:10:11 [DEBUG] GDT chờ lượt request 5.000s
+2026-12-16 17:10:11 [DEBUG] [feca470b-9ba1-4d8e-b5db-3959f44d2323] GDT HTTP 200 headers sau 0.390s
+2026-12-16 17:10:11 [DEBUG] [feca470b-9ba1-4d8e-b5db-3959f44d2323] GDT hoàn thành HTTP 200 sau 0.390s, bytes=4764, số HĐ=-, còn trang=False
+2026-12-16 17:10:11 [DEBUG] [user:1d789ad66bcf] Detail 19/74 HĐ=K26TDR-99367 kết quả=OK
+2026-12-16 17:10:11 [DEBUG] [user:1d789ad66bcf] Dùng token cache
+2026-12-16 17:10:11 [DEBUG] [user:1d789ad66bcf] Detail lần 1/2 login_round=1 URL=https://hoadondientu.gdt.gov.vn/api/query/invoices/detail?nbmst=0100686209&khhdon=K26DBK&shdon=7364801&khmshdon=1
+2026-12-16 17:10:16 [DEBUG] [8d324ec6-a8f8-44da-a3f0-b85fa46d2434] GDT GET https://hoadondientu.gdt.gov.vn/api/query/invoices/detail?nbmst=0307382140&khhdon=K26TNT&shdon=17137&khmshdon=1
+2026-12-16 17:10:16 [DEBUG] GDT chờ lượt request 5.000s
+2026-12-16 17:10:16 [DEBUG] [8d324ec6-a8f8-44da-a3f0-b85fa46d2434] GDT HTTP 200 headers sau 0.328s
+2026-12-16 17:10:16 [DEBUG] [8d324ec6-a8f8-44da-a3f0-b85fa46d2434] GDT hoàn thành HTTP 200 sau 0.344s, bytes=4636, số HĐ=-, còn trang=False
+2026-12-16 17:10:16 [DEBUG] [user:1d789ad66bcf] Detail 20/74 HĐ=K26TNT-17137 kết quả=OK
+2026-12-16 17:10:16 [DEBUG] [user:1d789ad66bcf] Dùng token cache
+2026-12-16 17:10:16 [DEBUG] [user:1d789ad66bcf] Detail lần 1/2 login_round=1 URL=https://hoadondientu.gdt.gov.vn/api/query/invoices/detail?nbmst=0100686209&khhdon=K26DBK&shdon=7366128&khmshdon=1
+2026-12-16 17:10:21 [DEBUG] [4b43a5d6-dd7c-4d56-9bcc-b9332e52b606] GDT GET https://hoadondientu.gdt.gov.vn/api/query/invoices/detail?nbmst=0100686209&khhdon=K26DBK&shdon=7244189&khmshdon=1
+2026-12-16 17:10:21 [DEBUG] GDT chờ lượt request 5.000s
+2026-12-16 17:10:21 [DEBUG] [4b43a5d6-dd7c-4d56-9bcc-b9332e52b606] GDT HTTP 200 headers sau 0.266s
+2026-12-16 17:10:21 [DEBUG] [4b43a5d6-dd7c-4d56-9bcc-b9332e52b606] GDT hoàn thành HTTP 200 sau 0.266s, bytes=3136, số HĐ=-, còn trang=False
+2026-12-16 17:10:21 [DEBUG] [user:1d789ad66bcf] Detail 21/74 HĐ=K26DBK-7244189 kết quả=OK
+2026-12-16 17:10:21 [DEBUG] [user:1d789ad66bcf] Dùng token cache
+2026-12-16 17:10:21 [DEBUG] [user:1d789ad66bcf] Detail lần 1/2 login_round=1 URL=https://hoadondientu.gdt.gov.vn/api/query/invoices/detail?nbmst=0100686209&khhdon=K26DBK&shdon=7370385&khmshdon=1
+2026-12-16 17:10:26 [DEBUG] [cc6c520c-94c6-4963-b29c-c9c4018423d1] GDT GET https://hoadondientu.gdt.gov.vn/api/query/invoices/detail?nbmst=0100686209&khhdon=K26DBK&shdon=7364801&khmshdon=1
+2026-12-16 17:10:26 [DEBUG] GDT chờ lượt request 5.000s
+2026-12-16 17:10:26 [DEBUG] [cc6c520c-94c6-4963-b29c-c9c4018423d1] GDT HTTP 200 headers sau 0.406s
+2026-12-16 17:10:26 [DEBUG] [cc6c520c-94c6-4963-b29c-c9c4018423d1] GDT hoàn thành HTTP 200 sau 0.406s, bytes=3142, số HĐ=-, còn trang=False
+2026-12-16 17:10:26 [DEBUG] [user:1d789ad66bcf] Detail 22/74 HĐ=K26DBK-7364801 kết quả=OK
+2026-12-16 17:10:26 [DEBUG] [user:1d789ad66bcf] Dùng token cache
+2026-12-16 17:10:26 [DEBUG] [user:1d789ad66bcf] Detail lần 1/2 login_round=1 URL=https://hoadondientu.gdt.gov.vn/api/query/invoices/detail?nbmst=0100686209&khhdon=K26DBK&shdon=7546729&khmshdon=1
+2026-12-16 17:10:31 [DEBUG] [1b5e432a-1eaa-4e3b-893d-37c890389f0e] GDT GET https://hoadondientu.gdt.gov.vn/api/query/invoices/detail?nbmst=0100686209&khhdon=K26DBK&shdon=7366128&khmshdon=1
+2026-12-16 17:10:31 [DEBUG] GDT chờ lượt request 5.000s
+2026-12-16 17:10:31 [DEBUG] [1b5e432a-1eaa-4e3b-893d-37c890389f0e] GDT HTTP 200 headers sau 0.172s
+2026-12-16 17:10:31 [DEBUG] [1b5e432a-1eaa-4e3b-893d-37c890389f0e] GDT hoàn thành HTTP 200 sau 0.172s, bytes=3142, số HĐ=-, còn trang=False
+2026-12-16 17:10:31 [DEBUG] [user:1d789ad66bcf] Detail 23/74 HĐ=K26DBK-7366128 kết quả=OK
+2026-12-16 17:10:31 [DEBUG] [user:1d789ad66bcf] Dùng token cache
+2026-12-16 17:10:31 [DEBUG] [user:1d789ad66bcf] Detail lần 1/2 login_round=1 URL=https://hoadondientu.gdt.gov.vn/api/query/invoices/detail?nbmst=0300954529&khhdon=K26TKA&shdon=532236&khmshdon=1
+2026-12-16 17:10:36 [DEBUG] [6ceeb556-d35a-459f-911e-19f6fae41984] GDT GET https://hoadondientu.gdt.gov.vn/api/query/invoices/detail?nbmst=0100686209&khhdon=K26DBK&shdon=7370385&khmshdon=1
+2026-12-16 17:10:36 [DEBUG] GDT chờ lượt request 5.000s
+2026-12-16 17:10:37 [DEBUG] [6ceeb556-d35a-459f-911e-19f6fae41984] GDT HTTP 200 headers sau 0.500s
+2026-12-16 17:10:37 [DEBUG] [6ceeb556-d35a-459f-911e-19f6fae41984] GDT hoàn thành HTTP 200 sau 0.500s, bytes=3142, số HĐ=-, còn trang=False
+2026-12-16 17:10:37 [DEBUG] [user:1d789ad66bcf] Detail 24/74 HĐ=K26DBK-7370385 kết quả=OK
+2026-12-16 17:10:37 [DEBUG] [user:1d789ad66bcf] Dùng token cache
+2026-12-16 17:10:37 [DEBUG] [user:1d789ad66bcf] Detail lần 1/2 login_round=1 URL=https://hoadondientu.gdt.gov.vn/api/query/invoices/detail?nbmst=0100109106&khhdon=K26DAC&shdon=10016993&khmshdon=1
+2026-12-16 17:10:41 [DEBUG] [3800d059-8db2-4181-931e-67c14c07e30e] GDT GET https://hoadondientu.gdt.gov.vn/api/query/invoices/detail?nbmst=0100686209&khhdon=K26DBK&shdon=7546729&khmshdon=1
+2026-12-16 17:10:41 [DEBUG] GDT chờ lượt request 5.000s
+2026-12-16 17:10:42 [DEBUG] [3800d059-8db2-4181-931e-67c14c07e30e] GDT HTTP 200 headers sau 0.734s
+2026-12-16 17:10:42 [DEBUG] [3800d059-8db2-4181-931e-67c14c07e30e] GDT hoàn thành HTTP 200 sau 0.734s, bytes=3120, số HĐ=-, còn trang=False
+2026-12-16 17:10:42 [DEBUG] [user:1d789ad66bcf] Detail 25/74 HĐ=K26DBK-7546729 kết quả=OK
+2026-12-16 17:10:42 [DEBUG] [user:1d789ad66bcf] Dùng token cache
+2026-12-16 17:10:42 [DEBUG] [user:1d789ad66bcf] Detail lần 1/2 login_round=1 URL=https://hoadondientu.gdt.gov.vn/api/query/invoices/detail?nbmst=0100109106&khhdon=K26DAC&shdon=10020838&khmshdon=1
+2026-12-16 17:10:46 [DEBUG] [3ae5efd3-eb6b-48bd-9691-419b2b17a98e] GDT GET https://hoadondientu.gdt.gov.vn/api/query/invoices/detail?nbmst=0300954529&khhdon=K26TKA&shdon=532236&khmshdon=1
+2026-12-16 17:10:46 [DEBUG] GDT chờ lượt request 5.000s
+2026-12-16 17:10:46 [DEBUG] [3ae5efd3-eb6b-48bd-9691-419b2b17a98e] GDT HTTP 200 headers sau 0.328s
+2026-12-16 17:10:46 [DEBUG] [3ae5efd3-eb6b-48bd-9691-419b2b17a98e] GDT hoàn thành HTTP 200 sau 0.328s, bytes=3270, số HĐ=-, còn trang=False
+2026-12-16 17:10:46 [DEBUG] [user:1d789ad66bcf] Detail 26/74 HĐ=K26TKA-532236 kết quả=OK
+2026-12-16 17:10:46 [DEBUG] [user:1d789ad66bcf] Dùng token cache
+2026-12-16 17:10:46 [DEBUG] [user:1d789ad66bcf] Detail lần 1/2 login_round=1 URL=https://hoadondientu.gdt.gov.vn/api/query/invoices/detail?nbmst=0100109106&khhdon=K26DAC&shdon=10022497&khmshdon=1
+2026-12-16 17:10:51 [DEBUG] [92ea68d8-4ecd-4f67-b7d9-6e67b0be6ed4] GDT GET https://hoadondientu.gdt.gov.vn/api/query/invoices/detail?nbmst=0100109106&khhdon=K26DAC&shdon=10016993&khmshdon=1
+2026-12-16 17:10:51 [DEBUG] GDT chờ lượt request 5.000s
+2026-12-16 17:10:51 [DEBUG] [92ea68d8-4ecd-4f67-b7d9-6e67b0be6ed4] GDT HTTP 200 headers sau 0.312s
+2026-12-16 17:10:51 [DEBUG] [92ea68d8-4ecd-4f67-b7d9-6e67b0be6ed4] GDT hoàn thành HTTP 200 sau 0.312s, bytes=3073, số HĐ=-, còn trang=False
+2026-12-16 17:10:51 [DEBUG] [user:1d789ad66bcf] Detail 27/74 HĐ=K26DAC-10016993 kết quả=OK
+2026-12-16 17:10:51 [DEBUG] [user:1d789ad66bcf] Dùng token cache
+2026-12-16 17:10:51 [DEBUG] [user:1d789ad66bcf] Detail lần 1/2 login_round=1 URL=https://hoadondientu.gdt.gov.vn/api/query/invoices/detail?nbmst=0100109106&khhdon=K26DAC&shdon=10025687&khmshdon=1
+2026-12-16 17:10:56 [DEBUG] [a95a07a1-3ce8-4e52-a8b3-3be7b05a5c81] GDT GET https://hoadondientu.gdt.gov.vn/api/query/invoices/detail?nbmst=0100109106&khhdon=K26DAC&shdon=10020838&khmshdon=1
+2026-12-16 17:10:56 [DEBUG] GDT chờ lượt request 4.985s
+2026-12-16 17:10:56 [DEBUG] [a95a07a1-3ce8-4e52-a8b3-3be7b05a5c81] GDT HTTP 200 headers sau 0.156s
+2026-12-16 17:10:56 [DEBUG] [a95a07a1-3ce8-4e52-a8b3-3be7b05a5c81] GDT hoàn thành HTTP 200 sau 0.156s, bytes=3074, số HĐ=-, còn trang=False
+2026-12-16 17:10:56 [DEBUG] [user:1d789ad66bcf] Detail 28/74 HĐ=K26DAC-10020838 kết quả=OK
+2026-12-16 17:10:56 [DEBUG] [user:1d789ad66bcf] Dùng token cache
+2026-12-16 17:10:56 [DEBUG] [user:1d789ad66bcf] Detail lần 1/2 login_round=1 URL=https://hoadondientu.gdt.gov.vn/api/query/invoices/detail?nbmst=0100109106&khhdon=K26DAC&shdon=10027825&khmshdon=1
+2026-12-16 17:11:01 [DEBUG] [13e4afd1-5e0d-47c3-a047-1cffcd074960] GDT GET https://hoadondientu.gdt.gov.vn/api/query/invoices/detail?nbmst=0100109106&khhdon=K26DAC&shdon=10022497&khmshdon=1
+2026-12-16 17:11:01 [DEBUG] GDT chờ lượt request 5.000s
+2026-12-16 17:11:02 [DEBUG] [13e4afd1-5e0d-47c3-a047-1cffcd074960] GDT HTTP 200 headers sau 0.672s
+2026-12-16 17:11:02 [DEBUG] [13e4afd1-5e0d-47c3-a047-1cffcd074960] GDT hoàn thành HTTP 200 sau 0.672s, bytes=3073, số HĐ=-, còn trang=False
+2026-12-16 17:11:02 [DEBUG] [user:1d789ad66bcf] Detail 29/74 HĐ=K26DAC-10022497 kết quả=OK
+2026-12-16 17:11:02 [DEBUG] [user:1d789ad66bcf] Dùng token cache
+2026-12-16 17:11:02 [DEBUG] [user:1d789ad66bcf] Detail lần 1/2 login_round=1 URL=https://hoadondientu.gdt.gov.vn/api/query/invoices/detail?nbmst=0100109106&khhdon=K26DAC&shdon=10034205&khmshdon=1
+2026-12-16 17:11:06 [DEBUG] [b2ebb591-fb9a-4de9-b37d-092acc7cf203] GDT GET https://hoadondientu.gdt.gov.vn/api/query/invoices/detail?nbmst=0100109106&khhdon=K26DAC&shdon=10025687&khmshdon=1
+2026-12-16 17:11:06 [DEBUG] GDT chờ lượt request 5.000s
+2026-12-16 17:11:07 [DEBUG] [b2ebb591-fb9a-4de9-b37d-092acc7cf203] GDT HTTP 200 headers sau 0.844s
+2026-12-16 17:11:07 [DEBUG] [b2ebb591-fb9a-4de9-b37d-092acc7cf203] GDT hoàn thành HTTP 200 sau 0.844s, bytes=3074, số HĐ=-, còn trang=False
+2026-12-16 17:11:07 [DEBUG] [user:1d789ad66bcf] Detail 30/74 HĐ=K26DAC-10025687 kết quả=OK
+2026-12-16 17:11:07 [DEBUG] [user:1d789ad66bcf] Dùng token cache
+2026-12-16 17:11:07 [DEBUG] [user:1d789ad66bcf] Detail lần 1/2 login_round=1 URL=https://hoadondientu.gdt.gov.vn/api/query/invoices/detail?nbmst=0100109106&khhdon=K26DAC&shdon=10036295&khmshdon=1
+2026-12-16 17:11:11 [DEBUG] [999e3b2c-44bc-4136-ab90-c2fde2f0783c] GDT GET https://hoadondientu.gdt.gov.vn/api/query/invoices/detail?nbmst=0100109106&khhdon=K26DAC&shdon=10027825&khmshdon=1
+2026-12-16 17:11:11 [DEBUG] GDT chờ lượt request 4.984s
+2026-12-16 17:11:11 [DEBUG] [999e3b2c-44bc-4136-ab90-c2fde2f0783c] GDT HTTP 200 headers sau 0.172s
+2026-12-16 17:11:11 [DEBUG] [999e3b2c-44bc-4136-ab90-c2fde2f0783c] GDT hoàn thành HTTP 200 sau 0.188s, bytes=3073, số HĐ=-, còn trang=False
+2026-12-16 17:11:11 [DEBUG] [user:1d789ad66bcf] Detail 31/74 HĐ=K26DAC-10027825 kết quả=OK
+2026-12-16 17:11:11 [DEBUG] [user:1d789ad66bcf] Dùng token cache
+2026-12-16 17:11:11 [DEBUG] [user:1d789ad66bcf] Detail lần 1/2 login_round=1 URL=https://hoadondientu.gdt.gov.vn/api/query/invoices/detail?nbmst=0100109106&khhdon=K26DAC&shdon=3651296&khmshdon=1
+2026-12-16 17:11:16 [DEBUG] [7cc76c5a-2f6b-44e7-8505-c2b6692e5793] GDT GET https://hoadondientu.gdt.gov.vn/api/query/invoices/detail?nbmst=0100109106&khhdon=K26DAC&shdon=10034205&khmshdon=1
+2026-12-16 17:11:16 [DEBUG] GDT chờ lượt request 5.000s
+2026-12-16 17:11:17 [DEBUG] [7cc76c5a-2f6b-44e7-8505-c2b6692e5793] GDT HTTP 200 headers sau 1.156s
+2026-12-16 17:11:17 [DEBUG] [7cc76c5a-2f6b-44e7-8505-c2b6692e5793] GDT hoàn thành HTTP 200 sau 1.156s, bytes=3073, số HĐ=-, còn trang=False
+2026-12-16 17:11:17 [DEBUG] [user:1d789ad66bcf] Detail 32/74 HĐ=K26DAC-10034205 kết quả=OK
+2026-12-16 17:11:17 [DEBUG] [user:1d789ad66bcf] Dùng token cache
+2026-12-16 17:11:17 [DEBUG] [user:1d789ad66bcf] Detail lần 1/2 login_round=1 URL=https://hoadondientu.gdt.gov.vn/api/query/invoices/detail?nbmst=0100109106&khhdon=K26DAC&shdon=3668929&khmshdon=1
+2026-12-16 17:11:21 [DEBUG] [c242c80f-0039-4cca-9813-7c53d53599b0] GDT GET https://hoadondientu.gdt.gov.vn/api/query/invoices/detail?nbmst=0100109106&khhdon=K26DAC&shdon=10036295&khmshdon=1
+2026-12-16 17:11:21 [DEBUG] GDT chờ lượt request 5.000s
+2026-12-16 17:11:22 [DEBUG] [c242c80f-0039-4cca-9813-7c53d53599b0] GDT HTTP 200 headers sau 1.000s
+2026-12-16 17:11:22 [DEBUG] [c242c80f-0039-4cca-9813-7c53d53599b0] GDT hoàn thành HTTP 200 sau 1.000s, bytes=3079, số HĐ=-, còn trang=False
+2026-12-16 17:11:22 [DEBUG] [user:1d789ad66bcf] Detail 33/74 HĐ=K26DAC-10036295 kết quả=OK
+2026-12-16 17:11:22 [DEBUG] [user:1d789ad66bcf] Dùng token cache
+2026-12-16 17:11:22 [DEBUG] [user:1d789ad66bcf] Detail lần 1/2 login_round=1 URL=https://hoadondientu.gdt.gov.vn/api/query/invoices/detail?nbmst=0300951119-005&khhdon=K26TTH&shdon=3659609&khmshdon=1
+2026-12-16 17:11:26 [DEBUG] [74db2485-1d97-4020-b9e5-0f7b6339bb28] GDT GET https://hoadondientu.gdt.gov.vn/api/query/invoices/detail?nbmst=0100109106&khhdon=K26DAC&shdon=3651296&khmshdon=1
+2026-12-16 17:11:26 [DEBUG] GDT chờ lượt request 5.000s
+2026-12-16 17:11:26 [DEBUG] [74db2485-1d97-4020-b9e5-0f7b6339bb28] GDT HTTP 200 headers sau 0.328s
+2026-12-16 17:11:26 [DEBUG] [74db2485-1d97-4020-b9e5-0f7b6339bb28] GDT hoàn thành HTTP 200 sau 0.328s, bytes=3077, số HĐ=-, còn trang=False
+2026-12-16 17:11:26 [DEBUG] [user:1d789ad66bcf] Detail 34/74 HĐ=K26DAC-3651296 kết quả=OK
+2026-12-16 17:11:26 [DEBUG] [user:1d789ad66bcf] Dùng token cache
+2026-12-16 17:11:26 [DEBUG] [user:1d789ad66bcf] Detail lần 1/2 login_round=1 URL=https://hoadondientu.gdt.gov.vn/api/query/invoices/detail?nbmst=0300954529&khhdon=K26THA&shdon=7781700&khmshdon=1
+2026-12-16 17:11:31 [DEBUG] [08ea75bb-b77c-40cb-9115-3e2f91cdadbc] GDT GET https://hoadondientu.gdt.gov.vn/api/query/invoices/detail?nbmst=0100109106&khhdon=K26DAC&shdon=3668929&khmshdon=1
+2026-12-16 17:11:31 [DEBUG] GDT chờ lượt request 5.000s
+2026-12-16 17:11:32 [DEBUG] [08ea75bb-b77c-40cb-9115-3e2f91cdadbc] GDT HTTP 200 headers sau 0.391s
+2026-12-16 17:11:32 [DEBUG] [08ea75bb-b77c-40cb-9115-3e2f91cdadbc] GDT hoàn thành HTTP 200 sau 0.391s, bytes=3078, số HĐ=-, còn trang=False
+2026-12-16 17:11:32 [DEBUG] [user:1d789ad66bcf] Detail 35/74 HĐ=K26DAC-3668929 kết quả=OK
+2026-12-16 17:11:32 [DEBUG] [user:1d789ad66bcf] Dùng token cache
+2026-12-16 17:11:32 [DEBUG] [user:1d789ad66bcf] Detail lần 1/2 login_round=1 URL=https://hoadondientu.gdt.gov.vn/api/query/invoices/detail?nbmst=0300954529&khhdon=K26THA&shdon=7784991&khmshdon=1
+2026-12-16 17:11:36 [DEBUG] [978ea3ee-ddc2-4424-ada8-6836e4ad2536] GDT GET https://hoadondientu.gdt.gov.vn/api/query/invoices/detail?nbmst=0300951119-005&khhdon=K26TTH&shdon=3659609&khmshdon=1
+2026-12-16 17:11:36 [DEBUG] GDT chờ lượt request 5.000s
+2026-12-16 17:11:37 [DEBUG] [978ea3ee-ddc2-4424-ada8-6836e4ad2536] GDT HTTP 200 headers sau 0.578s
+2026-12-16 17:11:37 [DEBUG] [978ea3ee-ddc2-4424-ada8-6836e4ad2536] GDT hoàn thành HTTP 200 sau 0.578s, bytes=3217, số HĐ=-, còn trang=False
+2026-12-16 17:11:37 [DEBUG] [user:1d789ad66bcf] Detail 36/74 HĐ=K26TTH-3659609 kết quả=OK
+2026-12-16 17:11:37 [DEBUG] [user:1d789ad66bcf] Dùng token cache
+2026-12-16 17:11:37 [DEBUG] [user:1d789ad66bcf] Detail lần 1/2 login_round=1 URL=https://hoadondientu.gdt.gov.vn/api/query/invoices/detail?nbmst=0311638525-001&khhdon=K26TBN&shdon=504349&khmshdon=1
+2026-12-16 17:11:41 [DEBUG] [f4de588f-3757-493f-b5a3-9854571ff62a] GDT GET https://hoadondientu.gdt.gov.vn/api/query/invoices/detail?nbmst=0300954529&khhdon=K26THA&shdon=7781700&khmshdon=1
+2026-12-16 17:11:41 [DEBUG] GDT chờ lượt request 5.000s
+2026-12-16 17:11:42 [DEBUG] [f4de588f-3757-493f-b5a3-9854571ff62a] GDT HTTP 200 headers sau 0.516s
+2026-12-16 17:11:42 [DEBUG] [f4de588f-3757-493f-b5a3-9854571ff62a] GDT hoàn thành HTTP 200 sau 0.516s, bytes=3359, số HĐ=-, còn trang=False
+2026-12-16 17:11:42 [DEBUG] [user:1d789ad66bcf] Detail 37/74 HĐ=K26THA-7781700 kết quả=OK
+2026-12-16 17:11:42 [DEBUG] [user:1d789ad66bcf] Dùng token cache
+2026-12-16 17:11:42 [DEBUG] [user:1d789ad66bcf] Detail lần 1/2 login_round=1 URL=https://hoadondientu.gdt.gov.vn/api/sco-query/invoices/detail?nbmst=0318138948&khhdon=C26MOL&shdon=2138&khmshdon=1
+2026-12-16 17:11:46 [DEBUG] [02c5bdf3-bd94-4bad-9304-9c7174cdf888] GDT GET https://hoadondientu.gdt.gov.vn/api/query/invoices/detail?nbmst=0300954529&khhdon=K26THA&shdon=7784991&khmshdon=1
+2026-12-16 17:11:46 [DEBUG] GDT chờ lượt request 5.000s
+2026-12-16 17:11:46 [DEBUG] [02c5bdf3-bd94-4bad-9304-9c7174cdf888] GDT HTTP 200 headers sau 0.204s
+2026-12-16 17:11:46 [DEBUG] [02c5bdf3-bd94-4bad-9304-9c7174cdf888] GDT hoàn thành HTTP 200 sau 0.219s, bytes=3353, số HĐ=-, còn trang=False
+2026-12-16 17:11:46 [DEBUG] [user:1d789ad66bcf] Detail 38/74 HĐ=K26THA-7784991 kết quả=OK
+2026-12-16 17:11:46 [DEBUG] [user:1d789ad66bcf] Dùng token cache
+2026-12-16 17:11:46 [DEBUG] [user:1d789ad66bcf] Detail lần 1/2 login_round=1 URL=https://hoadondientu.gdt.gov.vn/api/sco-query/invoices/detail?nbmst=0318395913&khhdon=C26MSO&shdon=5039&khmshdon=1
+2026-12-16 17:11:51 [DEBUG] [4058ea76-f742-417f-8bd5-49697b9593da] GDT GET https://hoadondientu.gdt.gov.vn/api/query/invoices/detail?nbmst=0311638525-001&khhdon=K26TBN&shdon=504349&khmshdon=1
+2026-12-16 17:11:51 [DEBUG] GDT chờ lượt request 5.000s
+2026-12-16 17:11:52 [DEBUG] [4058ea76-f742-417f-8bd5-49697b9593da] GDT HTTP 200 headers sau 0.563s
+2026-12-16 17:11:52 [DEBUG] [4058ea76-f742-417f-8bd5-49697b9593da] GDT hoàn thành HTTP 200 sau 0.563s, bytes=4294, số HĐ=-, còn trang=False
+2026-12-16 17:11:52 [DEBUG] [user:1d789ad66bcf] Detail 39/74 HĐ=K26TBN-504349 kết quả=OK
+2026-12-16 17:11:52 [DEBUG] [user:1d789ad66bcf] Dùng token cache
+2026-12-16 17:11:52 [DEBUG] [user:1d789ad66bcf] Detail lần 1/2 login_round=1 URL=https://hoadondientu.gdt.gov.vn/api/sco-query/invoices/detail?nbmst=0301455353&khhdon=C26MXD&shdon=237567&khmshdon=1
+2026-12-16 17:11:56 [DEBUG] [5aeba737-5af1-4d15-bc3b-f458122e3ceb] GDT GET https://hoadondientu.gdt.gov.vn/api/sco-query/invoices/detail?nbmst=0318138948&khhdon=C26MOL&shdon=2138&khmshdon=1
+2026-12-16 17:11:56 [DEBUG] GDT chờ lượt request 5.000s
+2026-12-16 17:11:56 [DEBUG] [5aeba737-5af1-4d15-bc3b-f458122e3ceb] GDT HTTP 200 headers sau 0.078s
+2026-12-16 17:11:56 [DEBUG] [5aeba737-5af1-4d15-bc3b-f458122e3ceb] GDT hoàn thành HTTP 200 sau 0.078s, bytes=7891, số HĐ=-, còn trang=False
+2026-12-16 17:11:56 [DEBUG] [user:1d789ad66bcf] Detail 40/74 HĐ=C26MOL-2138 kết quả=OK
+2026-12-16 17:11:56 [DEBUG] [user:1d789ad66bcf] Dùng token cache
+2026-12-16 17:11:56 [DEBUG] [user:1d789ad66bcf] Detail lần 1/2 login_round=1 URL=https://hoadondientu.gdt.gov.vn/api/sco-query/invoices/detail?nbmst=0301455353&khhdon=C26MXD&shdon=237568&khmshdon=1
+2026-12-16 17:12:01 [DEBUG] [ceb02566-3fed-419c-aa11-e95d7c7e3db2] GDT GET https://hoadondientu.gdt.gov.vn/api/sco-query/invoices/detail?nbmst=0318395913&khhdon=C26MSO&shdon=5039&khmshdon=1
+2026-12-16 17:12:01 [DEBUG] GDT chờ lượt request 5.000s
+2026-12-16 17:12:01 [DEBUG] [ceb02566-3fed-419c-aa11-e95d7c7e3db2] GDT HTTP 200 headers sau 0.062s
+2026-12-16 17:12:01 [DEBUG] [ceb02566-3fed-419c-aa11-e95d7c7e3db2] GDT hoàn thành HTTP 200 sau 0.062s, bytes=6532, số HĐ=-, còn trang=False
+2026-12-16 17:12:01 [DEBUG] [user:1d789ad66bcf] Detail 41/74 HĐ=C26MSO-5039 kết quả=OK
+2026-12-16 17:12:01 [DEBUG] [user:1d789ad66bcf] Dùng token cache
+2026-12-16 17:12:01 [DEBUG] [user:1d789ad66bcf] Detail lần 1/2 login_round=1 URL=https://hoadondientu.gdt.gov.vn/api/sco-query/invoices/detail?nbmst=0302571497&khhdon=C26MAA&shdon=2813200&khmshdon=1
+2026-12-16 17:12:06 [DEBUG] [8bd35834-6975-4f59-960f-a5aa965bbc35] GDT GET https://hoadondientu.gdt.gov.vn/api/sco-query/invoices/detail?nbmst=0301455353&khhdon=C26MXD&shdon=237567&khmshdon=1
+2026-12-16 17:12:06 [DEBUG] GDT chờ lượt request 5.000s
+2026-12-16 17:12:06 [DEBUG] [8bd35834-6975-4f59-960f-a5aa965bbc35] GDT HTTP 200 headers sau 0.078s
+2026-12-16 17:12:06 [DEBUG] [8bd35834-6975-4f59-960f-a5aa965bbc35] GDT hoàn thành HTTP 200 sau 0.078s, bytes=9755, số HĐ=-, còn trang=False
+2026-12-16 17:12:06 [DEBUG] [user:1d789ad66bcf] Detail 42/74 HĐ=C26MXD-237567 kết quả=OK
+2026-12-16 17:12:06 [DEBUG] [user:1d789ad66bcf] Dùng token cache
+2026-12-16 17:12:06 [DEBUG] [user:1d789ad66bcf] Detail lần 1/2 login_round=1 URL=https://hoadondientu.gdt.gov.vn/api/sco-query/invoices/detail?nbmst=0303680315&khhdon=C26MAA&shdon=627879&khmshdon=1
+2026-12-16 17:12:11 [DEBUG] [37fce90e-c3d0-4387-8f0b-b80b8e2e5f67] GDT GET https://hoadondientu.gdt.gov.vn/api/sco-query/invoices/detail?nbmst=0301455353&khhdon=C26MXD&shdon=237568&khmshdon=1
+2026-12-16 17:12:11 [DEBUG] GDT chờ lượt request 5.000s
+2026-12-16 17:12:11 [DEBUG] [37fce90e-c3d0-4387-8f0b-b80b8e2e5f67] GDT HTTP 200 headers sau 0.062s
+2026-12-16 17:12:11 [DEBUG] [37fce90e-c3d0-4387-8f0b-b80b8e2e5f67] GDT hoàn thành HTTP 200 sau 0.062s, bytes=9755, số HĐ=-, còn trang=False
+2026-12-16 17:12:11 [DEBUG] [user:1d789ad66bcf] Detail 43/74 HĐ=C26MXD-237568 kết quả=OK
+2026-12-16 17:12:11 [DEBUG] [user:1d789ad66bcf] Dùng token cache
+2026-12-16 17:12:11 [DEBUG] [user:1d789ad66bcf] Detail lần 1/2 login_round=1 URL=https://hoadondientu.gdt.gov.vn/api/sco-query/invoices/detail?nbmst=0318701945&khhdon=C26MBT&shdon=73311&khmshdon=1
+2026-12-16 17:12:16 [DEBUG] [12beae25-b4c4-4974-903b-fc5dc83c4d3a] GDT GET https://hoadondientu.gdt.gov.vn/api/sco-query/invoices/detail?nbmst=0302571497&khhdon=C26MAA&shdon=2813200&khmshdon=1
+2026-12-16 17:12:16 [DEBUG] GDT chờ lượt request 5.000s
+2026-12-16 17:12:16 [DEBUG] [12beae25-b4c4-4974-903b-fc5dc83c4d3a] GDT HTTP 200 headers sau 0.078s
+2026-12-16 17:12:16 [DEBUG] [12beae25-b4c4-4974-903b-fc5dc83c4d3a] GDT hoàn thành HTTP 200 sau 0.078s, bytes=9062, số HĐ=-, còn trang=False
+2026-12-16 17:12:16 [DEBUG] [user:1d789ad66bcf] Detail 44/74 HĐ=C26MAA-2813200 kết quả=OK
+2026-12-16 17:12:16 [DEBUG] [user:1d789ad66bcf] Dùng token cache
+2026-12-16 17:12:16 [DEBUG] [user:1d789ad66bcf] Detail lần 1/2 login_round=1 URL=https://hoadondientu.gdt.gov.vn/api/sco-query/invoices/detail?nbmst=0319322153&khhdon=C26MSB&shdon=1866&khmshdon=1
+2026-12-16 17:12:21 [DEBUG] [3e7bd477-7541-40a4-8ed7-214309eba7d2] GDT GET https://hoadondientu.gdt.gov.vn/api/sco-query/invoices/detail?nbmst=0303680315&khhdon=C26MAA&shdon=627879&khmshdon=1
+2026-12-16 17:12:21 [DEBUG] GDT chờ lượt request 5.000s
+2026-12-16 17:12:21 [DEBUG] [3e7bd477-7541-40a4-8ed7-214309eba7d2] GDT HTTP 200 headers sau 0.062s
+2026-12-16 17:12:21 [DEBUG] [3e7bd477-7541-40a4-8ed7-214309eba7d2] GDT hoàn thành HTTP 200 sau 0.062s, bytes=2553, số HĐ=-, còn trang=False
+2026-12-16 17:12:21 [DEBUG] [user:1d789ad66bcf] Detail 45/74 HĐ=C26MAA-627879 kết quả=OK
+2026-12-16 17:12:21 [DEBUG] [user:1d789ad66bcf] Dùng token cache
+2026-12-16 17:12:21 [DEBUG] [user:1d789ad66bcf] Detail lần 1/2 login_round=1 URL=https://hoadondientu.gdt.gov.vn/api/sco-query/invoices/detail?nbmst=0301427042&khhdon=C26MCX&shdon=2380533&khmshdon=1
+2026-12-16 17:12:26 [DEBUG] [a94d8187-7fe0-4787-b1b1-ee789189a9c7] GDT GET https://hoadondientu.gdt.gov.vn/api/sco-query/invoices/detail?nbmst=0318701945&khhdon=C26MBT&shdon=73311&khmshdon=1
+2026-12-16 17:12:26 [DEBUG] GDT chờ lượt request 5.000s
+2026-12-16 17:12:26 [DEBUG] [a94d8187-7fe0-4787-b1b1-ee789189a9c7] GDT HTTP 200 headers sau 0.282s
+2026-12-16 17:12:26 [DEBUG] [a94d8187-7fe0-4787-b1b1-ee789189a9c7] GDT hoàn thành HTTP 200 sau 0.282s, bytes=4713, số HĐ=-, còn trang=False
+2026-12-16 17:12:26 [DEBUG] [user:1d789ad66bcf] Detail 46/74 HĐ=C26MBT-73311 kết quả=OK
+2026-12-16 17:12:26 [DEBUG] [user:1d789ad66bcf] Dùng token cache
+2026-12-16 17:12:26 [DEBUG] [user:1d789ad66bcf] Detail lần 1/2 login_round=1 URL=https://hoadondientu.gdt.gov.vn/api/sco-query/invoices/detail?nbmst=0110269067-001&khhdon=C26MHA&shdon=6785502&khmshdon=1
+2026-12-16 17:12:31 [DEBUG] [5e20d564-5883-4045-be79-5c449b65dfeb] GDT GET https://hoadondientu.gdt.gov.vn/api/sco-query/invoices/detail?nbmst=0319322153&khhdon=C26MSB&shdon=1866&khmshdon=1
+2026-12-16 17:12:31 [DEBUG] GDT chờ lượt request 5.000s
+2026-12-16 17:12:31 [DEBUG] [5e20d564-5883-4045-be79-5c449b65dfeb] GDT HTTP 200 headers sau 0.062s
+2026-12-16 17:12:31 [DEBUG] [5e20d564-5883-4045-be79-5c449b65dfeb] GDT hoàn thành HTTP 200 sau 0.062s, bytes=6385, số HĐ=-, còn trang=False
+2026-12-16 17:12:31 [DEBUG] [user:1d789ad66bcf] Detail 47/74 HĐ=C26MSB-1866 kết quả=OK
+2026-12-16 17:12:31 [DEBUG] [user:1d789ad66bcf] Dùng token cache
+2026-12-16 17:12:31 [DEBUG] [user:1d789ad66bcf] Detail lần 1/2 login_round=1 URL=https://hoadondientu.gdt.gov.vn/api/sco-query/invoices/detail?nbmst=0302989580&khhdon=C26MHP&shdon=717214&khmshdon=1
+2026-12-16 17:12:36 [DEBUG] [e3083e70-3b8c-41eb-8ddd-bca8896536c5] GDT GET https://hoadondientu.gdt.gov.vn/api/sco-query/invoices/detail?nbmst=0301427042&khhdon=C26MCX&shdon=2380533&khmshdon=1
+2026-12-16 17:12:36 [DEBUG] GDT chờ lượt request 5.000s
+2026-12-16 17:12:36 [DEBUG] [e3083e70-3b8c-41eb-8ddd-bca8896536c5] GDT HTTP 200 headers sau 0.062s
+2026-12-16 17:12:36 [DEBUG] [e3083e70-3b8c-41eb-8ddd-bca8896536c5] GDT hoàn thành HTTP 200 sau 0.062s, bytes=5544, số HĐ=-, còn trang=False
+2026-12-16 17:12:36 [DEBUG] [user:1d789ad66bcf] Detail 48/74 HĐ=C26MCX-2380533 kết quả=OK
+2026-12-16 17:12:36 [DEBUG] [user:1d789ad66bcf] Dùng token cache
+2026-12-16 17:12:36 [DEBUG] [user:1d789ad66bcf] Detail lần 1/2 login_round=1 URL=https://hoadondientu.gdt.gov.vn/api/sco-query/invoices/detail?nbmst=0302989580&khhdon=C26MHP&shdon=717217&khmshdon=1
+2026-12-16 17:12:41 [DEBUG] [f1ae3225-22bd-461d-a211-495f04c32777] GDT GET https://hoadondientu.gdt.gov.vn/api/sco-query/invoices/detail?nbmst=0110269067-001&khhdon=C26MHA&shdon=6785502&khmshdon=1
+2026-12-16 17:12:41 [DEBUG] GDT chờ lượt request 5.000s
+2026-12-16 17:12:41 [DEBUG] [f1ae3225-22bd-461d-a211-495f04c32777] GDT HTTP 200 headers sau 0.047s
+2026-12-16 17:12:41 [DEBUG] [f1ae3225-22bd-461d-a211-495f04c32777] GDT hoàn thành HTTP 200 sau 0.047s, bytes=4343, số HĐ=-, còn trang=False
+2026-12-16 17:12:41 [DEBUG] [user:1d789ad66bcf] Detail 49/74 HĐ=C26MHA-6785502 kết quả=OK
+2026-12-16 17:12:41 [DEBUG] [user:1d789ad66bcf] Dùng token cache
+2026-12-16 17:12:41 [DEBUG] [user:1d789ad66bcf] Detail lần 1/2 login_round=1 URL=https://hoadondientu.gdt.gov.vn/api/sco-query/invoices/detail?nbmst=0313168515-005&khhdon=C26MCB&shdon=57756&khmshdon=1
+2026-12-16 17:12:46 [DEBUG] [37ae5ef6-d1e7-4631-afc3-0937fae7b3c0] GDT GET https://hoadondientu.gdt.gov.vn/api/sco-query/invoices/detail?nbmst=0302989580&khhdon=C26MHP&shdon=717214&khmshdon=1
+2026-12-16 17:12:46 [DEBUG] GDT chờ lượt request 5.000s
+2026-12-16 17:12:46 [DEBUG] [37ae5ef6-d1e7-4631-afc3-0937fae7b3c0] GDT HTTP 200 headers sau 0.125s
+2026-12-16 17:12:46 [DEBUG] [37ae5ef6-d1e7-4631-afc3-0937fae7b3c0] GDT hoàn thành HTTP 200 sau 0.125s, bytes=5615, số HĐ=-, còn trang=False
+2026-12-16 17:12:46 [DEBUG] [user:1d789ad66bcf] Detail 50/74 HĐ=C26MHP-717214 kết quả=OK
+2026-12-16 17:12:46 [DEBUG] [user:1d789ad66bcf] Dùng token cache
+2026-12-16 17:12:46 [DEBUG] [user:1d789ad66bcf] Detail lần 1/2 login_round=1 URL=https://hoadondientu.gdt.gov.vn/api/sco-query/invoices/detail?nbmst=049085010358&khhdon=C26MPP&shdon=2970&khmshdon=2
+2026-12-16 17:12:51 [DEBUG] [cea9f678-5624-4e49-b5c6-be77141ade5d] GDT GET https://hoadondientu.gdt.gov.vn/api/sco-query/invoices/detail?nbmst=0302989580&khhdon=C26MHP&shdon=717217&khmshdon=1
+2026-12-16 17:12:51 [DEBUG] GDT chờ lượt request 5.000s
+2026-12-16 17:12:51 [DEBUG] [cea9f678-5624-4e49-b5c6-be77141ade5d] GDT HTTP 200 headers sau 0.062s
+2026-12-16 17:12:51 [DEBUG] [cea9f678-5624-4e49-b5c6-be77141ade5d] GDT hoàn thành HTTP 200 sau 0.062s, bytes=5617, số HĐ=-, còn trang=False
+2026-12-16 17:12:51 [DEBUG] [user:1d789ad66bcf] Detail 51/74 HĐ=C26MHP-717217 kết quả=OK
+2026-12-16 17:12:51 [DEBUG] [user:1d789ad66bcf] Dùng token cache
+2026-12-16 17:12:51 [DEBUG] [user:1d789ad66bcf] Detail lần 1/2 login_round=1 URL=https://hoadondientu.gdt.gov.vn/api/sco-query/invoices/detail?nbmst=0301455353&khhdon=C26MXD&shdon=234318&khmshdon=1
+2026-12-16 17:12:56 [DEBUG] [75c95e23-cab3-4c32-846b-d78bc3fbdfc2] GDT GET https://hoadondientu.gdt.gov.vn/api/sco-query/invoices/detail?nbmst=0313168515-005&khhdon=C26MCB&shdon=57756&khmshdon=1
+2026-12-16 17:12:56 [DEBUG] GDT chờ lượt request 5.000s
+2026-12-16 17:12:56 [DEBUG] [75c95e23-cab3-4c32-846b-d78bc3fbdfc2] GDT HTTP 200 headers sau 0.078s
+2026-12-16 17:12:56 [DEBUG] [75c95e23-cab3-4c32-846b-d78bc3fbdfc2] GDT hoàn thành HTTP 200 sau 0.078s, bytes=4625, số HĐ=-, còn trang=False
+2026-12-16 17:12:56 [DEBUG] [user:1d789ad66bcf] Detail 52/74 HĐ=C26MCB-57756 kết quả=OK
+2026-12-16 17:12:56 [DEBUG] [user:1d789ad66bcf] Dùng token cache
+2026-12-16 17:12:56 [DEBUG] [user:1d789ad66bcf] Detail lần 1/2 login_round=1 URL=https://hoadondientu.gdt.gov.vn/api/sco-query/invoices/detail?nbmst=0304741634&khhdon=C26MAB&shdon=2459563&khmshdon=1
+2026-12-16 17:13:01 [DEBUG] [9e712916-5ba9-4de1-8b34-29d3ef3c8b9e] GDT GET https://hoadondientu.gdt.gov.vn/api/sco-query/invoices/detail?nbmst=049085010358&khhdon=C26MPP&shdon=2970&khmshdon=2
+2026-12-16 17:13:01 [DEBUG] GDT chờ lượt request 5.000s
+2026-12-16 17:13:01 [DEBUG] [9e712916-5ba9-4de1-8b34-29d3ef3c8b9e] GDT HTTP 200 headers sau 0.062s
+2026-12-16 17:13:01 [DEBUG] [9e712916-5ba9-4de1-8b34-29d3ef3c8b9e] GDT hoàn thành HTTP 200 sau 0.062s, bytes=7245, số HĐ=-, còn trang=False
+2026-12-16 17:13:01 [DEBUG] [user:1d789ad66bcf] Detail 53/74 HĐ=C26MPP-2970 kết quả=OK
+2026-12-16 17:13:01 [DEBUG] [user:1d789ad66bcf] Dùng token cache
+2026-12-16 17:13:01 [DEBUG] [user:1d789ad66bcf] Detail lần 1/2 login_round=1 URL=https://hoadondientu.gdt.gov.vn/api/sco-query/invoices/detail?nbmst=0401900294&khhdon=C26MBL&shdon=1589&khmshdon=1
+2026-12-16 17:13:06 [DEBUG] [b1155a58-553e-49fa-acf2-f9ded9d7614c] GDT GET https://hoadondientu.gdt.gov.vn/api/sco-query/invoices/detail?nbmst=0301455353&khhdon=C26MXD&shdon=234318&khmshdon=1
+2026-12-16 17:13:06 [DEBUG] GDT chờ lượt request 5.000s
+2026-12-16 17:13:06 [DEBUG] [b1155a58-553e-49fa-acf2-f9ded9d7614c] GDT HTTP 200 headers sau 0.203s
+2026-12-16 17:13:06 [DEBUG] [b1155a58-553e-49fa-acf2-f9ded9d7614c] GDT hoàn thành HTTP 200 sau 0.203s, bytes=6812, số HĐ=-, còn trang=False
+2026-12-16 17:13:06 [DEBUG] [user:1d789ad66bcf] Detail 54/74 HĐ=C26MXD-234318 kết quả=OK
+2026-12-16 17:13:06 [DEBUG] [user:1d789ad66bcf] Dùng token cache
+2026-12-16 17:13:06 [DEBUG] [user:1d789ad66bcf] Detail lần 1/2 login_round=1 URL=https://hoadondientu.gdt.gov.vn/api/sco-query/invoices/detail?nbmst=0402286461&khhdon=C26MYK&shdon=19130&khmshdon=1
+2026-12-16 17:13:11 [DEBUG] [9d624329-7973-445d-a99d-e678ab64fd1e] GDT GET https://hoadondientu.gdt.gov.vn/api/sco-query/invoices/detail?nbmst=0304741634&khhdon=C26MAB&shdon=2459563&khmshdon=1
+2026-12-16 17:13:11 [DEBUG] GDT chờ lượt request 5.000s
+2026-12-16 17:13:11 [DEBUG] [9d624329-7973-445d-a99d-e678ab64fd1e] GDT HTTP 200 headers sau 0.079s
+2026-12-16 17:13:11 [DEBUG] [9d624329-7973-445d-a99d-e678ab64fd1e] GDT hoàn thành HTTP 200 sau 0.079s, bytes=3622, số HĐ=-, còn trang=False
+2026-12-16 17:13:11 [DEBUG] [user:1d789ad66bcf] Detail 55/74 HĐ=C26MAB-2459563 kết quả=OK
+2026-12-16 17:13:11 [DEBUG] [user:1d789ad66bcf] Dùng token cache
+2026-12-16 17:13:11 [DEBUG] [user:1d789ad66bcf] Detail lần 1/2 login_round=1 URL=https://hoadondientu.gdt.gov.vn/api/sco-query/invoices/detail?nbmst=4000459263&khhdon=C26MNN&shdon=5422&khmshdon=1
+2026-12-16 17:13:16 [DEBUG] [60ebc961-596a-4320-b9bd-f101a6e9825d] GDT GET https://hoadondientu.gdt.gov.vn/api/sco-query/invoices/detail?nbmst=0401900294&khhdon=C26MBL&shdon=1589&khmshdon=1
+2026-12-16 17:13:16 [DEBUG] GDT chờ lượt request 5.000s
+2026-12-16 17:13:16 [DEBUG] [60ebc961-596a-4320-b9bd-f101a6e9825d] GDT HTTP 200 headers sau 0.078s
+2026-12-16 17:13:16 [DEBUG] [60ebc961-596a-4320-b9bd-f101a6e9825d] GDT hoàn thành HTTP 200 sau 0.078s, bytes=8452, số HĐ=-, còn trang=False
+2026-12-16 17:13:16 [DEBUG] [user:1d789ad66bcf] Detail 56/74 HĐ=C26MBL-1589 kết quả=OK
+2026-12-16 17:13:16 [DEBUG] [user:1d789ad66bcf] Dùng token cache
+2026-12-16 17:13:16 [DEBUG] [user:1d789ad66bcf] Detail lần 1/2 login_round=1 URL=https://hoadondientu.gdt.gov.vn/api/sco-query/invoices/detail?nbmst=0302104781&khhdon=C26MAB&shdon=753792&khmshdon=1
+2026-12-16 17:13:21 [DEBUG] [724eed8f-a723-48de-80e5-aca514b7edec] GDT GET https://hoadondientu.gdt.gov.vn/api/sco-query/invoices/detail?nbmst=0402286461&khhdon=C26MYK&shdon=19130&khmshdon=1
+2026-12-16 17:13:21 [DEBUG] GDT chờ lượt request 5.000s
+2026-12-16 17:13:21 [DEBUG] [724eed8f-a723-48de-80e5-aca514b7edec] GDT HTTP 200 headers sau 0.078s
+2026-12-16 17:13:21 [DEBUG] [724eed8f-a723-48de-80e5-aca514b7edec] GDT hoàn thành HTTP 200 sau 0.078s, bytes=4834, số HĐ=-, còn trang=False
+2026-12-16 17:13:21 [DEBUG] [user:1d789ad66bcf] Detail 57/74 HĐ=C26MYK-19130 kết quả=OK
+2026-12-16 17:13:21 [DEBUG] [user:1d789ad66bcf] Dùng token cache
+2026-12-16 17:13:21 [DEBUG] [user:1d789ad66bcf] Detail lần 1/2 login_round=1 URL=https://hoadondientu.gdt.gov.vn/api/sco-query/invoices/detail?nbmst=0302989580&khhdon=C26MHP&shdon=753892&khmshdon=1
+2026-12-16 17:13:26 [DEBUG] [94a75752-bf2c-410b-b9ea-42f9414ed277] GDT GET https://hoadondientu.gdt.gov.vn/api/sco-query/invoices/detail?nbmst=4000459263&khhdon=C26MNN&shdon=5422&khmshdon=1
+2026-12-16 17:13:26 [DEBUG] GDT chờ lượt request 5.000s
+2026-12-16 17:13:26 [DEBUG] [94a75752-bf2c-410b-b9ea-42f9414ed277] GDT HTTP 200 headers sau 0.203s
+2026-12-16 17:13:26 [DEBUG] [94a75752-bf2c-410b-b9ea-42f9414ed277] GDT hoàn thành HTTP 200 sau 0.203s, bytes=2898, số HĐ=-, còn trang=False
+2026-12-16 17:13:26 [DEBUG] [user:1d789ad66bcf] Detail 58/74 HĐ=C26MNN-5422 kết quả=OK
+2026-12-16 17:13:26 [DEBUG] [user:1d789ad66bcf] Dùng token cache
+2026-12-16 17:13:27 [DEBUG] [user:1d789ad66bcf] Detail lần 1/2 login_round=1 URL=https://hoadondientu.gdt.gov.vn/api/sco-query/invoices/detail?nbmst=0302989580&khhdon=C26MHP&shdon=753966&khmshdon=1
+2026-12-16 17:13:31 [DEBUG] [0966759d-23d2-433b-9bb6-7c8cef1211a8] GDT GET https://hoadondientu.gdt.gov.vn/api/sco-query/invoices/detail?nbmst=0302104781&khhdon=C26MAB&shdon=753792&khmshdon=1
+2026-12-16 17:13:31 [DEBUG] GDT chờ lượt request 5.000s
+2026-12-16 17:13:31 [DEBUG] [0966759d-23d2-433b-9bb6-7c8cef1211a8] GDT HTTP 200 headers sau 0.062s
+2026-12-16 17:13:31 [DEBUG] [0966759d-23d2-433b-9bb6-7c8cef1211a8] GDT hoàn thành HTTP 200 sau 0.062s, bytes=8829, số HĐ=-, còn trang=False
+2026-12-16 17:13:31 [DEBUG] [user:1d789ad66bcf] Detail 59/74 HĐ=C26MAB-753792 kết quả=OK
+2026-12-16 17:13:31 [DEBUG] [user:1d789ad66bcf] Dùng token cache
+2026-12-16 17:13:31 [DEBUG] [user:1d789ad66bcf] Detail lần 1/2 login_round=1 URL=https://hoadondientu.gdt.gov.vn/api/sco-query/invoices/detail?nbmst=0314569453&khhdon=C26MAA&shdon=575619&khmshdon=1
+2026-12-16 17:13:36 [DEBUG] [4c06daf9-ef19-4c1b-abc8-1ac370cf4c94] GDT GET https://hoadondientu.gdt.gov.vn/api/sco-query/invoices/detail?nbmst=0302989580&khhdon=C26MHP&shdon=753892&khmshdon=1
+2026-12-16 17:13:36 [DEBUG] GDT chờ lượt request 5.000s
+2026-12-16 17:13:36 [DEBUG] [4c06daf9-ef19-4c1b-abc8-1ac370cf4c94] GDT HTTP 200 headers sau 0.062s
+2026-12-16 17:13:36 [DEBUG] [4c06daf9-ef19-4c1b-abc8-1ac370cf4c94] GDT hoàn thành HTTP 200 sau 0.062s, bytes=8594, số HĐ=-, còn trang=False
+2026-12-16 17:13:36 [DEBUG] [user:1d789ad66bcf] Detail 60/74 HĐ=C26MHP-753892 kết quả=OK
+2026-12-16 17:13:36 [DEBUG] [user:1d789ad66bcf] Dùng token cache
+2026-12-16 17:13:36 [DEBUG] [user:1d789ad66bcf] Detail lần 1/2 login_round=1 URL=https://hoadondientu.gdt.gov.vn/api/sco-query/invoices/detail?nbmst=0302989580&khhdon=C26MHP&shdon=747746&khmshdon=1
+2026-12-16 17:13:41 [DEBUG] [60b4cd00-9f85-46d9-be4b-5e295862bbf7] GDT GET https://hoadondientu.gdt.gov.vn/api/sco-query/invoices/detail?nbmst=0302989580&khhdon=C26MHP&shdon=753966&khmshdon=1
+2026-12-16 17:13:41 [DEBUG] GDT chờ lượt request 5.000s
+2026-12-16 17:13:41 [DEBUG] [60b4cd00-9f85-46d9-be4b-5e295862bbf7] GDT HTTP 200 headers sau 0.063s
+2026-12-16 17:13:41 [DEBUG] [60b4cd00-9f85-46d9-be4b-5e295862bbf7] GDT hoàn thành HTTP 200 sau 0.063s, bytes=8546, số HĐ=-, còn trang=False
+2026-12-16 17:13:41 [DEBUG] [user:1d789ad66bcf] Detail 61/74 HĐ=C26MHP-753966 kết quả=OK
+2026-12-16 17:13:41 [DEBUG] [user:1d789ad66bcf] Dùng token cache
+2026-12-16 17:13:41 [DEBUG] [user:1d789ad66bcf] Detail lần 1/2 login_round=1 URL=https://hoadondientu.gdt.gov.vn/api/sco-query/invoices/detail?nbmst=051189014219&khhdon=C26MYY&shdon=2192&khmshdon=2
+2026-12-16 17:13:46 [DEBUG] [e04976d3-d561-42cc-8195-e5628b2928e6] GDT GET https://hoadondientu.gdt.gov.vn/api/sco-query/invoices/detail?nbmst=0314569453&khhdon=C26MAA&shdon=575619&khmshdon=1
+2026-12-16 17:13:46 [DEBUG] GDT chờ lượt request 4.984s
+2026-12-16 17:13:46 [DEBUG] [e04976d3-d561-42cc-8195-e5628b2928e6] GDT HTTP 200 headers sau 0.063s
+2026-12-16 17:13:46 [DEBUG] [e04976d3-d561-42cc-8195-e5628b2928e6] GDT hoàn thành HTTP 200 sau 0.078s, bytes=8365, số HĐ=-, còn trang=False
+2026-12-16 17:13:46 [DEBUG] [user:1d789ad66bcf] Detail 62/74 HĐ=C26MAA-575619 kết quả=OK
+2026-12-16 17:13:46 [DEBUG] [user:1d789ad66bcf] Dùng token cache
+2026-12-16 17:13:46 [DEBUG] [user:1d789ad66bcf] Detail lần 1/2 login_round=1 URL=https://hoadondientu.gdt.gov.vn/api/sco-query/invoices/detail?nbmst=0100773885-001&khhdon=C26MDE&shdon=69669&khmshdon=1
+2026-12-16 17:13:51 [DEBUG] [58037a61-f14d-49bd-b6f0-f10cb5f81c63] GDT GET https://hoadondientu.gdt.gov.vn/api/sco-query/invoices/detail?nbmst=0302989580&khhdon=C26MHP&shdon=747746&khmshdon=1
+2026-12-16 17:13:51 [DEBUG] GDT chờ lượt request 5.000s
+2026-12-16 17:13:51 [DEBUG] [58037a61-f14d-49bd-b6f0-f10cb5f81c63] GDT HTTP 200 headers sau 0.047s
+2026-12-16 17:13:51 [DEBUG] [58037a61-f14d-49bd-b6f0-f10cb5f81c63] GDT hoàn thành HTTP 200 sau 0.062s, bytes=8522, số HĐ=-, còn trang=False
+2026-12-16 17:13:51 [DEBUG] [user:1d789ad66bcf] Detail 63/74 HĐ=C26MHP-747746 kết quả=OK
+2026-12-16 17:13:51 [DEBUG] [user:1d789ad66bcf] Dùng token cache
+2026-12-16 17:13:51 [DEBUG] [user:1d789ad66bcf] Detail lần 1/2 login_round=1 URL=https://hoadondientu.gdt.gov.vn/api/sco-query/invoices/detail?nbmst=0302989580&khhdon=C26MHP&shdon=744163&khmshdon=1
+2026-12-16 17:13:56 [DEBUG] [91fd5ca5-9a51-4426-ad37-6bf3e84dc0bd] GDT GET https://hoadondientu.gdt.gov.vn/api/sco-query/invoices/detail?nbmst=051189014219&khhdon=C26MYY&shdon=2192&khmshdon=2
+2026-12-16 17:13:56 [DEBUG] GDT chờ lượt request 5.000s
+2026-12-16 17:13:56 [DEBUG] [91fd5ca5-9a51-4426-ad37-6bf3e84dc0bd] GDT HTTP 200 headers sau 0.062s
+2026-12-16 17:13:56 [DEBUG] [91fd5ca5-9a51-4426-ad37-6bf3e84dc0bd] GDT hoàn thành HTTP 200 sau 0.062s, bytes=13754, số HĐ=-, còn trang=False
+2026-12-16 17:13:56 [DEBUG] [user:1d789ad66bcf] Detail 64/74 HĐ=C26MYY-2192 kết quả=OK
+2026-12-16 17:13:56 [DEBUG] [user:1d789ad66bcf] Dùng token cache
+2026-12-16 17:13:56 [DEBUG] [user:1d789ad66bcf] Detail lần 1/2 login_round=1 URL=https://hoadondientu.gdt.gov.vn/api/sco-query/invoices/detail?nbmst=0301455353&khhdon=C26MXD&shdon=240561&khmshdon=1
+2026-12-16 17:14:01 [DEBUG] [566e20e6-14e9-43fc-afd2-4e33f2cba19b] GDT GET https://hoadondientu.gdt.gov.vn/api/sco-query/invoices/detail?nbmst=0100773885-001&khhdon=C26MDE&shdon=69669&khmshdon=1
+2026-12-16 17:14:01 [DEBUG] GDT chờ lượt request 5.000s
+2026-12-16 17:14:01 [DEBUG] [566e20e6-14e9-43fc-afd2-4e33f2cba19b] GDT HTTP 200 headers sau 0.078s
+2026-12-16 17:14:01 [DEBUG] [566e20e6-14e9-43fc-afd2-4e33f2cba19b] GDT hoàn thành HTTP 200 sau 0.078s, bytes=9687, số HĐ=-, còn trang=False
+2026-12-16 17:14:01 [DEBUG] [user:1d789ad66bcf] Detail 65/74 HĐ=C26MDE-69669 kết quả=OK
+2026-12-16 17:14:01 [DEBUG] [user:1d789ad66bcf] Dùng token cache
+2026-12-16 17:14:01 [DEBUG] [user:1d789ad66bcf] Detail lần 1/2 login_round=1 URL=https://hoadondientu.gdt.gov.vn/api/sco-query/invoices/detail?nbmst=0302989580&khhdon=C26MHP&shdon=742622&khmshdon=1
+2026-12-16 17:14:06 [DEBUG] [4549a9a2-339e-4f6d-ba0d-692370d44e50] GDT GET https://hoadondientu.gdt.gov.vn/api/sco-query/invoices/detail?nbmst=0302989580&khhdon=C26MHP&shdon=744163&khmshdon=1
+2026-12-16 17:14:06 [DEBUG] GDT chờ lượt request 5.000s
+2026-12-16 17:14:06 [DEBUG] [4549a9a2-339e-4f6d-ba0d-692370d44e50] GDT HTTP 200 headers sau 0.062s
+2026-12-16 17:14:06 [DEBUG] [4549a9a2-339e-4f6d-ba0d-692370d44e50] GDT hoàn thành HTTP 200 sau 0.062s, bytes=8521, số HĐ=-, còn trang=False
+2026-12-16 17:14:06 [DEBUG] [user:1d789ad66bcf] Detail 66/74 HĐ=C26MHP-744163 kết quả=OK
+2026-12-16 17:14:06 [DEBUG] [user:1d789ad66bcf] Dùng token cache
+2026-12-16 17:14:06 [DEBUG] [user:1d789ad66bcf] Detail lần 1/2 login_round=1 URL=https://hoadondientu.gdt.gov.vn/api/sco-query/invoices/detail?nbmst=0304741634&khhdon=C26MAB&shdon=2524599&khmshdon=1
+2026-12-16 17:14:11 [DEBUG] [7b0c7d3b-e691-4b3b-8eda-1a81ce95ec65] GDT GET https://hoadondientu.gdt.gov.vn/api/sco-query/invoices/detail?nbmst=0301455353&khhdon=C26MXD&shdon=240561&khmshdon=1
+2026-12-16 17:14:11 [DEBUG] GDT chờ lượt request 5.000s
+2026-12-16 17:14:11 [DEBUG] [7b0c7d3b-e691-4b3b-8eda-1a81ce95ec65] GDT HTTP 200 headers sau 0.063s
+2026-12-16 17:14:11 [DEBUG] [7b0c7d3b-e691-4b3b-8eda-1a81ce95ec65] GDT hoàn thành HTTP 200 sau 0.063s, bytes=9755, số HĐ=-, còn trang=False
+2026-12-16 17:14:11 [DEBUG] [user:1d789ad66bcf] Detail 67/74 HĐ=C26MXD-240561 kết quả=OK
+2026-12-16 17:14:11 [DEBUG] [user:1d789ad66bcf] Dùng token cache
+2026-12-16 17:14:11 [DEBUG] [user:1d789ad66bcf] Detail lần 1/2 login_round=1 URL=https://hoadondientu.gdt.gov.vn/api/sco-query/invoices/detail?nbmst=0304741634&khhdon=C26MAB&shdon=2524741&khmshdon=1
+2026-12-16 17:14:16 [DEBUG] [98357bb9-766b-4493-bafe-10eeae3e4fbf] GDT GET https://hoadondientu.gdt.gov.vn/api/sco-query/invoices/detail?nbmst=0302989580&khhdon=C26MHP&shdon=742622&khmshdon=1
+2026-12-16 17:14:16 [DEBUG] GDT chờ lượt request 5.000s
+2026-12-16 17:14:16 [DEBUG] [98357bb9-766b-4493-bafe-10eeae3e4fbf] GDT HTTP 200 headers sau 0.094s
+2026-12-16 17:14:16 [DEBUG] [98357bb9-766b-4493-bafe-10eeae3e4fbf] GDT hoàn thành HTTP 200 sau 0.094s, bytes=8594, số HĐ=-, còn trang=False
+2026-12-16 17:14:16 [DEBUG] [user:1d789ad66bcf] Detail 68/74 HĐ=C26MHP-742622 kết quả=OK
+2026-12-16 17:14:16 [DEBUG] [user:1d789ad66bcf] Dùng token cache
+2026-12-16 17:14:16 [DEBUG] [user:1d789ad66bcf] Detail lần 1/2 login_round=1 URL=https://hoadondientu.gdt.gov.vn/api/sco-query/invoices/detail?nbmst=0314569453&khhdon=C26MAA&shdon=573235&khmshdon=1
+2026-12-16 17:14:21 [DEBUG] [61285489-c944-442a-8b46-f8c3a4722c98] GDT GET https://hoadondientu.gdt.gov.vn/api/sco-query/invoices/detail?nbmst=0304741634&khhdon=C26MAB&shdon=2524599&khmshdon=1
+2026-12-16 17:14:21 [DEBUG] GDT chờ lượt request 5.000s
+2026-12-16 17:14:21 [DEBUG] [61285489-c944-442a-8b46-f8c3a4722c98] GDT HTTP 200 headers sau 0.063s
+2026-12-16 17:14:21 [DEBUG] [61285489-c944-442a-8b46-f8c3a4722c98] GDT hoàn thành HTTP 200 sau 0.063s, bytes=3659, số HĐ=-, còn trang=False
+2026-12-16 17:14:21 [DEBUG] [user:1d789ad66bcf] Detail 69/74 HĐ=C26MAB-2524599 kết quả=OK
+2026-12-16 17:14:21 [DEBUG] [user:1d789ad66bcf] Dùng token cache
+2026-12-16 17:14:21 [DEBUG] [user:1d789ad66bcf] Detail lần 1/2 login_round=1 URL=https://hoadondientu.gdt.gov.vn/api/sco-query/invoices/detail?nbmst=0317287136&khhdon=C26MWG&shdon=10129&khmshdon=1
+2026-12-16 17:14:26 [DEBUG] [64a38f61-135d-4525-abb9-f2d012e53279] GDT GET https://hoadondientu.gdt.gov.vn/api/sco-query/invoices/detail?nbmst=0304741634&khhdon=C26MAB&shdon=2524741&khmshdon=1
+2026-12-16 17:14:26 [DEBUG] GDT chờ lượt request 5.000s
+2026-12-16 17:14:26 [DEBUG] [64a38f61-135d-4525-abb9-f2d012e53279] GDT HTTP 200 headers sau 0.063s
+2026-12-16 17:14:26 [DEBUG] [64a38f61-135d-4525-abb9-f2d012e53279] GDT hoàn thành HTTP 200 sau 0.079s, bytes=19375, số HĐ=-, còn trang=False
+2026-12-16 17:14:26 [DEBUG] [user:1d789ad66bcf] Detail 70/74 HĐ=C26MAB-2524741 kết quả=OK
+2026-12-16 17:14:26 [DEBUG] [user:1d789ad66bcf] Dùng token cache
+2026-12-16 17:14:26 [DEBUG] [user:1d789ad66bcf] Detail lần 1/2 login_round=1 URL=https://hoadondientu.gdt.gov.vn/api/sco-query/invoices/detail?nbmst=0317287136&khhdon=C26MWG&shdon=10130&khmshdon=1
+2026-12-16 17:14:31 [DEBUG] [4370f2e3-917e-4338-a172-b4ff9893b793] GDT GET https://hoadondientu.gdt.gov.vn/api/sco-query/invoices/detail?nbmst=0314569453&khhdon=C26MAA&shdon=573235&khmshdon=1
+2026-12-16 17:14:31 [DEBUG] GDT chờ lượt request 5.000s
+2026-12-16 17:14:32 [DEBUG] [4370f2e3-917e-4338-a172-b4ff9893b793] GDT HTTP 200 headers sau 0.078s
+2026-12-16 17:14:32 [DEBUG] [4370f2e3-917e-4338-a172-b4ff9893b793] GDT hoàn thành HTTP 200 sau 0.078s, bytes=8365, số HĐ=-, còn trang=False
+2026-12-16 17:14:32 [DEBUG] [user:1d789ad66bcf] Detail 71/74 HĐ=C26MAA-573235 kết quả=OK
+2026-12-16 17:14:32 [DEBUG] [user:1d789ad66bcf] Dùng token cache
+2026-12-16 17:14:32 [DEBUG] [user:1d789ad66bcf] Detail lần 1/2 login_round=1 URL=https://hoadondientu.gdt.gov.vn/api/sco-query/invoices/detail?nbmst=0319731519&khhdon=C26MAR&shdon=4558&khmshdon=1
+2026-12-16 17:14:36 [DEBUG] [461c0eb4-fbc5-4f4c-b2cf-e68191f980be] GDT GET https://hoadondientu.gdt.gov.vn/api/sco-query/invoices/detail?nbmst=0317287136&khhdon=C26MWG&shdon=10129&khmshdon=1
+2026-12-16 17:14:36 [DEBUG] GDT chờ lượt request 5.000s
+2026-12-16 17:14:36 [DEBUG] [461c0eb4-fbc5-4f4c-b2cf-e68191f980be] GDT HTTP 200 headers sau 0.063s
+2026-12-16 17:14:36 [DEBUG] [461c0eb4-fbc5-4f4c-b2cf-e68191f980be] GDT hoàn thành HTTP 200 sau 0.063s, bytes=6429, số HĐ=-, còn trang=False
+2026-12-16 17:14:36 [DEBUG] [user:1d789ad66bcf] Detail 72/74 HĐ=C26MWG-10129 kết quả=OK
+2026-12-16 17:14:41 [DEBUG] [5f9fa603-bcc7-4951-815e-2e3638ebec50] GDT GET https://hoadondientu.gdt.gov.vn/api/sco-query/invoices/detail?nbmst=0317287136&khhdon=C26MWG&shdon=10130&khmshdon=1
+2026-12-16 17:14:41 [DEBUG] GDT chờ lượt request 4.984s
+2026-12-16 17:14:41 [DEBUG] [5f9fa603-bcc7-4951-815e-2e3638ebec50] GDT HTTP 200 headers sau 0.078s
+2026-12-16 17:14:41 [DEBUG] [5f9fa603-bcc7-4951-815e-2e3638ebec50] GDT hoàn thành HTTP 200 sau 0.078s, bytes=4658, số HĐ=-, còn trang=False
+2026-12-16 17:14:41 [DEBUG] [user:1d789ad66bcf] Detail 73/74 HĐ=C26MWG-10130 kết quả=OK
+2026-12-16 17:14:46 [DEBUG] [75d0a957-1a54-4281-bb39-c7daf11733f7] GDT GET https://hoadondientu.gdt.gov.vn/api/sco-query/invoices/detail?nbmst=0319731519&khhdon=C26MAR&shdon=4558&khmshdon=1
+2026-12-16 17:14:46 [DEBUG] [75d0a957-1a54-4281-bb39-c7daf11733f7] GDT HTTP 200 headers sau 0.047s
+2026-12-16 17:14:46 [DEBUG] [75d0a957-1a54-4281-bb39-c7daf11733f7] GDT hoàn thành HTTP 200 sau 0.047s, bytes=15149, số HĐ=-, còn trang=False
+2026-12-16 17:14:46 [DEBUG] [user:1d789ad66bcf] Detail 74/74 HĐ=C26MAR-4558 kết quả=OK
+2026-12-16 17:19:29 [DEBUG] [user:1d789ad66bcf] Dùng token cache
+2026-12-16 17:19:29 [DEBUG] GDT CAPTCHA HTTP 200
+2026-12-16 17:19:29 [DEBUG] GDT CAPTCHA sẵn sàng: có key=True, số ký tự=6
+2026-12-16 17:19:29 [DEBUG] [user:1d789ad66bcf] Danh sách lần 1/3 login_round=1 CAPTCHA=True URL=https://hoadondientu.gdt.gov.vn/api/query/invoices/purchase?sort=tdlap:desc&size=30&search=tdlap=ge=01/12/2026T00:00:00;tdlap=le=16/12/2026T23:59:59;ttxly==5&ckey=<redacted>&cvalue=<redacted>
+2026-12-16 17:19:29 [DEBUG] GDT chờ lượt request 4.844s
+2026-12-16 17:19:34 [DEBUG] [8330d5c3-6486-485f-98b4-5acfb11fe6ba] GDT GET https://hoadondientu.gdt.gov.vn/api/query/invoices/purchase?sort=tdlap:desc&size=30&search=tdlap=ge=01/12/2026T00:00:00;tdlap=le=16/12/2026T23:59:59;ttxly==5&ckey=<redacted>&cvalue=<redacted>
+2026-12-16 17:19:34 [DEBUG] [8330d5c3-6486-485f-98b4-5acfb11fe6ba] GDT HTTP 200 headers sau 0.187s
+2026-12-16 17:19:34 [DEBUG] [8330d5c3-6486-485f-98b4-5acfb11fe6ba] GDT hoàn thành HTTP 200 sau 0.234s, bytes=91406, số HĐ=19, còn trang=False
+2026-12-16 17:19:34 [DEBUG] [user:1d789ad66bcf] Dùng token cache
+2026-12-16 17:19:34 [DEBUG] GDT chờ lượt request 4.766s
+2026-12-16 17:19:39 [DEBUG] GDT CAPTCHA HTTP 200
+2026-12-16 17:19:39 [DEBUG] GDT CAPTCHA sẵn sàng: có key=True, số ký tự=6
+2026-12-16 17:19:39 [DEBUG] [user:1d789ad66bcf] Danh sách lần 1/3 login_round=1 CAPTCHA=True URL=https://hoadondientu.gdt.gov.vn/api/query/invoices/purchase?sort=tdlap:desc&size=30&search=tdlap=ge=01/12/2026T00:00:00;tdlap=le=16/12/2026T23:59:59;ttxly==6&ckey=<redacted>&cvalue=<redacted>
+2026-12-16 17:19:39 [DEBUG] GDT chờ lượt request 4.937s
+2026-12-16 17:19:44 [DEBUG] [9da82cf6-b1a7-4a7a-b763-daa3f14e83fe] GDT GET https://hoadondientu.gdt.gov.vn/api/query/invoices/purchase?sort=tdlap:desc&size=30&search=tdlap=ge=01/12/2026T00:00:00;tdlap=le=16/12/2026T23:59:59;ttxly==6&ckey=<redacted>&cvalue=<redacted>
+2026-12-16 17:19:44 [DEBUG] [9da82cf6-b1a7-4a7a-b763-daa3f14e83fe] GDT HTTP 200 headers sau 0.156s
+2026-12-16 17:19:44 [DEBUG] [9da82cf6-b1a7-4a7a-b763-daa3f14e83fe] GDT hoàn thành HTTP 200 sau 0.156s, bytes=68058, số HĐ=23, còn trang=False
+2026-12-16 17:19:44 [DEBUG] [user:1d789ad66bcf] Dùng token cache
+2026-12-16 17:19:44 [DEBUG] GDT chờ lượt request 4.844s
+2026-12-16 17:19:49 [DEBUG] GDT CAPTCHA HTTP 200
+2026-12-16 17:19:49 [DEBUG] GDT CAPTCHA sẵn sàng: có key=True, số ký tự=6
+2026-12-16 17:19:49 [DEBUG] [user:1d789ad66bcf] Danh sách lần 1/5 login_round=1 CAPTCHA=True URL=https://hoadondientu.gdt.gov.vn/api/sco-query/invoices/purchase?sort=tdlap:desc&size=30&search=tdlap=ge=01/12/2026T00:00:00;tdlap=le=10/12/2026T23:59:59;ttxly==8&ckey=<redacted>&cvalue=<redacted>
+2026-12-16 17:19:49 [DEBUG] GDT chờ lượt request 4.953s
+2026-12-16 17:19:54 [DEBUG] [dcce8f27-99b7-4625-b948-7a5aaae7d6be] GDT GET https://hoadondientu.gdt.gov.vn/api/sco-query/invoices/purchase?sort=tdlap:desc&size=30&search=tdlap=ge=01/12/2026T00:00:00;tdlap=le=10/12/2026T23:59:59;ttxly==8&ckey=<redacted>&cvalue=<redacted>
+2026-12-16 17:19:54 [DEBUG] [dcce8f27-99b7-4625-b948-7a5aaae7d6be] GDT HTTP 200 headers sau 0.172s
+2026-12-16 17:19:54 [DEBUG] [dcce8f27-99b7-4625-b948-7a5aaae7d6be] GDT hoàn thành HTTP 200 sau 0.187s, bytes=80975, số HĐ=19, còn trang=False
+2026-12-16 17:19:54 [DEBUG] [user:1d789ad66bcf] Dùng token cache
+2026-12-16 17:19:54 [DEBUG] GDT chờ lượt request 4.813s
+2026-12-16 17:19:59 [DEBUG] GDT CAPTCHA HTTP 200
+2026-12-16 17:19:59 [DEBUG] GDT CAPTCHA sẵn sàng: có key=True, số ký tự=6
+2026-12-16 17:19:59 [DEBUG] [user:1d789ad66bcf] Danh sách lần 1/5 login_round=1 CAPTCHA=True URL=https://hoadondientu.gdt.gov.vn/api/sco-query/invoices/purchase?sort=tdlap:desc&size=30&search=tdlap=ge=11/12/2026T00:00:00;tdlap=le=16/12/2026T23:59:59;ttxly==8&ckey=<redacted>&cvalue=<redacted>
+2026-12-16 17:19:59 [DEBUG] GDT chờ lượt request 4.937s
+2026-12-16 17:20:04 [DEBUG] [cdaa878c-2c4f-4a76-92a8-11bd33507767] GDT GET https://hoadondientu.gdt.gov.vn/api/sco-query/invoices/purchase?sort=tdlap:desc&size=30&search=tdlap=ge=11/12/2026T00:00:00;tdlap=le=16/12/2026T23:59:59;ttxly==8&ckey=<redacted>&cvalue=<redacted>
+2026-12-16 17:20:04 [DEBUG] [cdaa878c-2c4f-4a76-92a8-11bd33507767] GDT HTTP 200 headers sau 0.141s
+2026-12-16 17:20:04 [DEBUG] [cdaa878c-2c4f-4a76-92a8-11bd33507767] GDT hoàn thành HTTP 200 sau 0.157s, bytes=100041, số HĐ=16, còn trang=False
+2026-12-16 17:20:04 [INFO] [user:1d789ad66bcf] fetch-invoice-list hoàn thành: 77 HĐ 20261201→20261216
+2026-12-16 17:32:40 [DEBUG] [user:1d789ad66bcf] Dùng token cache
+2026-12-16 17:32:40 [DEBUG] GDT CAPTCHA HTTP 200
+2026-12-16 17:32:40 [DEBUG] GDT CAPTCHA sẵn sàng: có key=True, số ký tự=6
+2026-12-16 17:32:40 [DEBUG] [user:1d789ad66bcf] Danh sách lần 1/3 login_round=1 CAPTCHA=True URL=https://hoadondientu.gdt.gov.vn/api/query/invoices/purchase?sort=tdlap:desc&size=30&search=tdlap=ge=01/12/2026T00:00:00;tdlap=le=16/12/2026T23:59:59;ttxly==5&ckey=<redacted>&cvalue=<redacted>
+2026-12-16 17:32:40 [DEBUG] GDT chờ lượt request 4.844s
+2026-12-16 17:32:45 [DEBUG] [8bc970fc-90cc-417a-8071-e4b39499972b] GDT GET https://hoadondientu.gdt.gov.vn/api/query/invoices/purchase?sort=tdlap:desc&size=30&search=tdlap=ge=01/12/2026T00:00:00;tdlap=le=16/12/2026T23:59:59;ttxly==5&ckey=<redacted>&cvalue=<redacted>
+2026-12-16 17:32:45 [DEBUG] [8bc970fc-90cc-417a-8071-e4b39499972b] GDT HTTP 200 headers sau 0.156s
+2026-12-16 17:32:45 [DEBUG] [8bc970fc-90cc-417a-8071-e4b39499972b] GDT hoàn thành HTTP 200 sau 0.219s, bytes=91406, số HĐ=19, còn trang=False
+2026-12-16 17:32:45 [DEBUG] [user:1d789ad66bcf] Dùng token cache
+2026-12-16 17:32:45 [DEBUG] GDT chờ lượt request 4.781s
+2026-12-16 17:32:50 [DEBUG] GDT CAPTCHA HTTP 200
+2026-12-16 17:32:50 [DEBUG] GDT CAPTCHA sẵn sàng: có key=True, số ký tự=6
+2026-12-16 17:32:50 [DEBUG] [user:1d789ad66bcf] Danh sách lần 1/3 login_round=1 CAPTCHA=True URL=https://hoadondientu.gdt.gov.vn/api/query/invoices/purchase?sort=tdlap:desc&size=30&search=tdlap=ge=01/12/2026T00:00:00;tdlap=le=16/12/2026T23:59:59;ttxly==6&ckey=<redacted>&cvalue=<redacted>
+2026-12-16 17:32:50 [DEBUG] GDT chờ lượt request 4.937s
+2026-12-16 17:32:55 [DEBUG] [df27f65e-3fb2-46c5-948e-c75ff982b213] GDT GET https://hoadondientu.gdt.gov.vn/api/query/invoices/purchase?sort=tdlap:desc&size=30&search=tdlap=ge=01/12/2026T00:00:00;tdlap=le=16/12/2026T23:59:59;ttxly==6&ckey=<redacted>&cvalue=<redacted>
+2026-12-16 17:32:55 [DEBUG] [df27f65e-3fb2-46c5-948e-c75ff982b213] GDT HTTP 200 headers sau 0.156s
+2026-12-16 17:32:55 [DEBUG] [df27f65e-3fb2-46c5-948e-c75ff982b213] GDT hoàn thành HTTP 200 sau 0.156s, bytes=68058, số HĐ=23, còn trang=False
+2026-12-16 17:32:55 [DEBUG] [user:1d789ad66bcf] Dùng token cache
+2026-12-16 17:32:55 [DEBUG] GDT chờ lượt request 4.828s
+2026-12-16 17:33:00 [DEBUG] GDT CAPTCHA HTTP 200
+2026-12-16 17:33:00 [DEBUG] GDT CAPTCHA sẵn sàng: có key=True, số ký tự=6
+2026-12-16 17:33:00 [DEBUG] [user:1d789ad66bcf] Danh sách lần 1/5 login_round=1 CAPTCHA=True URL=https://hoadondientu.gdt.gov.vn/api/sco-query/invoices/purchase?sort=tdlap:desc&size=30&search=tdlap=ge=01/12/2026T00:00:00;tdlap=le=10/12/2026T23:59:59;ttxly==8&ckey=<redacted>&cvalue=<redacted>
+2026-12-16 17:33:00 [DEBUG] GDT chờ lượt request 4.953s
+2026-12-16 17:33:05 [DEBUG] [7b5b865b-a9d5-40de-86fe-c75ce0d3a801] GDT GET https://hoadondientu.gdt.gov.vn/api/sco-query/invoices/purchase?sort=tdlap:desc&size=30&search=tdlap=ge=01/12/2026T00:00:00;tdlap=le=10/12/2026T23:59:59;ttxly==8&ckey=<redacted>&cvalue=<redacted>
+2026-12-16 17:34:05 [DEBUG] [7b5b865b-a9d5-40de-86fe-c75ce0d3a801] GDT HTTP 504 headers sau 60.032s
+2026-12-16 17:34:05 [WARNING] [7b5b865b-a9d5-40de-86fe-c75ce0d3a801] GDT HTTP 504 sau 60.032s message= URL=https://hoadondientu.gdt.gov.vn/api/sco-query/invoices/purchase?sort=tdlap:desc&size=30&search=tdlap=ge=01/12/2026T00:00:00;tdlap=le=10/12/2026T23:59:59;ttxly==8&ckey=<redacted>&cvalue=<redacted>
+2026-12-16 17:34:05 [WARNING] [user:1d789ad66bcf] GDT GET lỗi HTTPError (lần 1/5): HTTP Error 504: 
+2026-12-16 17:34:06 [DEBUG] GDT CAPTCHA HTTP 200
+2026-12-16 17:34:06 [DEBUG] GDT CAPTCHA sẵn sàng: có key=True, số ký tự=6
+2026-12-16 17:34:06 [DEBUG] [user:1d789ad66bcf] Danh sách lần 2/5 login_round=1 CAPTCHA=True URL=https://hoadondientu.gdt.gov.vn/api/sco-query/invoices/purchase?sort=tdlap:desc&size=30&search=tdlap=ge=01/12/2026T00:00:00;tdlap=le=10/12/2026T23:59:59;ttxly==8&ckey=<redacted>&cvalue=<redacted>
+2026-12-16 17:34:06 [DEBUG] GDT chờ lượt request 4.937s
+2026-12-16 17:34:11 [DEBUG] [bd1eb48a-a59a-4ec0-ad21-646c394ab297] GDT GET https://hoadondientu.gdt.gov.vn/api/sco-query/invoices/purchase?sort=tdlap:desc&size=30&search=tdlap=ge=01/12/2026T00:00:00;tdlap=le=10/12/2026T23:59:59;ttxly==8&ckey=<redacted>&cvalue=<redacted>
+2026-12-16 17:34:11 [DEBUG] [bd1eb48a-a59a-4ec0-ad21-646c394ab297] GDT HTTP 200 headers sau 0.094s
+2026-12-16 17:34:11 [DEBUG] [bd1eb48a-a59a-4ec0-ad21-646c394ab297] GDT hoàn thành HTTP 200 sau 0.094s, bytes=80975, số HĐ=19, còn trang=False
+2026-12-16 17:34:11 [DEBUG] [user:1d789ad66bcf] Dùng token cache
+2026-12-16 17:34:11 [DEBUG] GDT chờ lượt request 4.906s
+2026-12-16 17:34:16 [DEBUG] GDT CAPTCHA HTTP 200
+2026-12-16 17:34:16 [DEBUG] GDT CAPTCHA sẵn sàng: có key=True, số ký tự=6
+2026-12-16 17:34:16 [DEBUG] [user:1d789ad66bcf] Danh sách lần 1/5 login_round=1 CAPTCHA=True URL=https://hoadondientu.gdt.gov.vn/api/sco-query/invoices/purchase?sort=tdlap:desc&size=30&search=tdlap=ge=11/12/2026T00:00:00;tdlap=le=16/12/2026T23:59:59;ttxly==8&ckey=<redacted>&cvalue=<redacted>
+2026-12-16 17:34:16 [DEBUG] GDT chờ lượt request 4.938s
+2026-12-16 17:34:21 [DEBUG] [deb4f560-eef6-453b-82c1-4a90d185d563] GDT GET https://hoadondientu.gdt.gov.vn/api/sco-query/invoices/purchase?sort=tdlap:desc&size=30&search=tdlap=ge=11/12/2026T00:00:00;tdlap=le=16/12/2026T23:59:59;ttxly==8&ckey=<redacted>&cvalue=<redacted>
+2026-12-16 17:34:21 [DEBUG] [deb4f560-eef6-453b-82c1-4a90d185d563] GDT HTTP 200 headers sau 0.109s
+2026-12-16 17:34:21 [DEBUG] [deb4f560-eef6-453b-82c1-4a90d185d563] GDT hoàn thành HTTP 200 sau 0.109s, bytes=102851, số HĐ=17, còn trang=False
+2026-12-16 17:34:21 [INFO] [user:1d789ad66bcf] fetch-invoice-list hoàn thành: 78 HĐ 20261201→20261216
+2026-12-16 17:34:22 [DEBUG] [user:1d789ad66bcf] Dùng token cache
+2026-12-16 17:34:22 [DEBUG] [user:1d789ad66bcf] Detail lần 1/2 login_round=1 URL=https://hoadondientu.gdt.gov.vn/api/sco-query/invoices/detail?nbmst=0316590796&khhdon=C26MYY&shdon=390&khmshdon=1
+2026-12-16 17:34:22 [DEBUG] GDT chờ lượt request 4.235s
+2026-12-16 17:34:26 [DEBUG] [360e862c-7da9-458a-8a5d-db971da7e5a5] GDT GET https://hoadondientu.gdt.gov.vn/api/sco-query/invoices/detail?nbmst=0316590796&khhdon=C26MYY&shdon=390&khmshdon=1
+2026-12-16 17:34:26 [DEBUG] [360e862c-7da9-458a-8a5d-db971da7e5a5] GDT HTTP 200 headers sau 0.063s
+2026-12-16 17:34:26 [DEBUG] [360e862c-7da9-458a-8a5d-db971da7e5a5] GDT hoàn thành HTTP 200 sau 0.063s, bytes=3435, số HĐ=-, còn trang=False
+2026-12-16 17:34:26 [DEBUG] [user:1d789ad66bcf] Detail 1/1 HĐ=C26MYY-390 kết quả=OK

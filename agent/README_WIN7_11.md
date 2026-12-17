@@ -32,6 +32,25 @@ Sao chép `config.env.example` thành `config.env` trước khi chạy.
 - Windows 10 64-bit: đã chạy smoke test `/health`.
 - Windows 11 64-bit: dùng cùng executable x64.
 
+## Tra cứu máy tính tiền (v1.0.10)
+
+- MTT mua vào và bán ra lấy CAPTCHA riêng cho từng yêu cầu danh sách, bao gồm phân trang và thử lại.
+- CAPTCHA chỉ được dùng khi có key, đọc đúng 6 ký tự và không có ký tự chưa nhận diện. Mã không đạt được bỏ để lấy mới, tối đa 10 lần mỗi lượt; hết lượt không gửi mã lỗi lên GDT.
+- Khoảng tìm kiếm MTT tự chia thành từng đoạn tối đa 10 ngày lịch; kết quả được gộp và loại trùng.
+- Tạm tắt timeout HTTP cho danh sách MTT để chờ GDT trả phản hồi; các API khác giữ cấu hình hiện tại.
+
+## Giãn request GDT (v1.0.10)
+
+- Mọi request gửi GDT bắt đầu cách nhau ít nhất 5 giây, dùng chung cho toàn agent, kể cả nhiều tài khoản hoặc worker.
+- Áp dụng CAPTCHA, đăng nhập, danh sách, chi tiết, XML và các lần thử lại. Request đầu tiên được gửi ngay.
+- Thời gian chờ lượt không tính vào timeout HTTP chi tiết; giới hạn tổng thời gian batch vẫn áp dụng.
+
+## Sửa lỗi khóa và log debug (v1.0.10)
+
+- Khóa token và khóa giãn request được khởi tạo trong vòng lặp server; sửa lỗi Python 3.8 `Future attached to a different loop` khi nhiều worker tải chi tiết.
+- Mặc định `AGENT_LOG_LEVEL=DEBUG`: ghi URL (che `ckey`, `cvalue`), mã HTTP, thời gian phản hồi, thông báo lỗi GDT và vị trí phát sinh ngoại lệ chi tiết. Không ghi token hoặc mật khẩu trong các log debug này.
+- Log khởi động ghi phiên bản và dấu hiệu `async-lock fix` để nhận biết đúng bản EXE, kể cả khi giữ cùng số phiên bản 1.0.10.
+
 Máy Windows 7 32-bit không chạy được bản x64. Trường hợp đó phải cài Python
 3.8.10 x86, tạo virtual environment x86 và build thêm một executable riêng.
 
@@ -54,7 +73,7 @@ chỉ gốc và TLS 1.2 để kết nối HTTPS tới GDT.
 ## Sửa lỗi tải detail chậm / HTTP 429 (từ v1.0.8)
 
 - Mặc định tải 3 detail song song (`DETAIL_WORKERS=3`) và thử mỗi detail tối đa 2 lần.
-- Timeout mỗi request detail mặc định 25 giây; số lần thử này **không** áp dụng cho API danh sách/XML.
+- Tạm tắt timeout từng request detail bằng `DETAIL_REQUEST_TIMEOUT=0` (cả HTTP client lẫn Python). Cấu hình cũ có giá trị 8 hoặc 25 cần đổi về 0 để áp dụng. Số lần thử này **không** áp dụng cho API danh sách/XML.
 - Khi GDT trả 429, các worker dùng chung một cooldown 10 giây và tạm giảm về 1 detail đồng thời. Sau 10 detail thành công liên tiếp, agent khôi phục mức 3 worker.
 - Khi gặp 4 lỗi 429 liên tiếp **hoặc** 3 detail liên tiếp lỗi kết nối, agent dừng lấy thêm và trả các hóa đơn chưa tải dưới dạng partial.
 - Giới hạn tổng thời gian mỗi batch mặc định là 3600 giây; chỉnh `DETAIL_BATCH_TIMEOUT` khi cần.
@@ -77,3 +96,9 @@ bản 1.0.8 đã được triển khai. Nên sao lưu EXE cũ trước khi thay 
 (chạy từ thư mục `agent`, yêu cầu cài `aiohttp` và `curl_cffi`).
 Đã bổ sung GitHub Actions kiểm tra cú pháp và logic không cần kết nối GDT
 trên Python 3.8 và 3.11. Vẫn cần xác nhận thực tế với tài khoản GDT hợp lệ.
+
+
+
+=> Lưu ý file version.json mỗi server mỗi khác exe_url, env_url
+101 - /home/amnote/API_DOWNLOAD_FILE/files/gdt
+50 - /home/WEB/AMNote/wp-content/uploads/dowload/gdt

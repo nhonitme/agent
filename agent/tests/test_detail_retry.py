@@ -20,6 +20,9 @@ def _items(count):
 
 class DetailTests(unittest.IsolatedAsyncioTestCase):
     async def asyncSetUp(self):
+        pacing = patch.object(agent._gdt_request_pacer, "wait", new=AsyncMock())
+        pacing.start()
+        self.addCleanup(pacing.stop)
         self.old = {
             name: getattr(agent, name)
             for name in (

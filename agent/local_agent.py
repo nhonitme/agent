@@ -69,15 +69,19 @@ import ipaddress
 import json
 import logging
 import os
+import re
 import sys
 import threading
+import time
+import traceback
 import uuid
 import zipfile
-from datetime import datetime
+from datetime import datetime, timedelta
 from typing import Optional
 from urllib.parse import urlencode
 from xml.dom import minidom
 
+from curl_cffi import CurlOpt
 from curl_cffi.requests import AsyncSession
 from curl_cffi.requests.exceptions import (
     ChunkedEncodingError,
@@ -105,7 +109,7 @@ if os.path.exists(_env_file):
 # ── Phiên bản ứng dụng ──────────────────────────────────────────────────────
 # Fallback khi chạy .py (không có resource version trong file). Khi build .exe,
 # version thật được đọc trực tiếp từ metadata của AMConnectGDT.exe (version_info.txt).
-APP_VERSION_FALLBACK = "1.0.9"
+APP_VERSION_FALLBACK = "1.1.4"
 
 
 def _get_app_version() -> str:
@@ -156,11 +160,25 @@ HTTP_QUEUE_TIMEOUT  = float(os.getenv("HTTP_QUEUE_TIMEOUT", "5"))
 MAX_DETAIL_ITEMS    = int(os.getenv("MAX_DETAIL_ITEMS", "5000"))
 MAX_REQUEST_BODY_MB = int(os.getenv("MAX_REQUEST_BODY_MB", "16"))
 GDT_PAGE_SIZE       = int(os.getenv("GDT_PAGE_SIZE", "30"))
-GDT_CA_BUNDLE       = os.getenv("GDT_CA_BUNDLE", "").strip()
+
+
+def _resolve_path_under_base(path: str) -> str:
+    """Absolute giữ nguyên; relative resolve theo thư mục agent (_base_dir), không theo cwd."""
+    path = (path or "").strip().strip('"')
+    if not path:
+        return ""
+    if not os.path.isabs(path):
+        path = os.path.join(_base_dir, path)
+    return os.path.normpath(path)
+
+
+GDT_CA_BUNDLE = _resolve_path_under_base(os.getenv("GDT_CA_BUNDLE", ""))
+if GDT_CA_BUNDLE and not os.path.isfile(GDT_CA_BUNDLE):
+    raise RuntimeError(f"GDT_CA_BUNDLE không tìm thấy file: {GDT_CA_BUNDLE}")
 # Detail workers are capped separately from the global GDT connection pool.
 DETAIL_WORKERS            = int(os.getenv("DETAIL_WORKERS", "3"))
 DETAIL_MAX_ATTEMPTS       = int(os.getenv("DETAIL_MAX_ATTEMPTS", "2"))
-DETAIL_REQUEST_TIMEOUT    = float(os.getenv("DETAIL_REQUEST_TIMEOUT", "25"))
+DETAIL_REQUEST_TIMEOUT    = float(os.getenv("DETAIL_REQUEST_TIMEOUT", "0"))
 DETAIL_429_COOLDOWN       = float(os.getenv("DETAIL_429_COOLDOWN", "10"))
 DETAIL_429_ABORT_AFTER    = int(os.getenv("DETAIL_429_ABORT_AFTER", "4"))
 DETAIL_TRANSPORT_ABORT_AFTER = int(os.getenv("DETAIL_TRANSPORT_ABORT_AFTER", "3"))
@@ -183,7 +201,7 @@ if (
     or HTTP_QUEUE_TIMEOUT <= 0
     or not 1 <= DETAIL_WORKERS <= 30
     or not 1 <= DETAIL_MAX_ATTEMPTS <= 5
-    or DETAIL_REQUEST_TIMEOUT <= 0
+    or DETAIL_REQUEST_TIMEOUT < 0
     or DETAIL_429_COOLDOWN <= 0
     or not 2 <= DETAIL_429_ABORT_AFTER <= 20
     or not 2 <= DETAIL_TRANSPORT_ABORT_AFTER <= 20
@@ -196,7 +214,7 @@ if (
         "1..50 và HTTP_QUEUE_TIMEOUT phải lớn hơn 0. "
         "DETAIL_WORKERS 1..10, DETAIL_MAX_ATTEMPTS 1..5, "
         "DETAIL_429_ABORT_AFTER và DETAIL_TRANSPORT_ABORT_AFTER 2..20; "
-        "các timeout/cooldown phải > 0."
+        "các timeout/cooldown phải > 0, riêng DETAIL_REQUEST_TIMEOUT cho phép 0 để tắt."
     )
 
 # ── GDT constants ──────────────────────────────────────────────────────────────
@@ -232,6 +250,15 @@ logging.basicConfig(
     ],
 )
 log = logging.getLogger("agent")
+log.setLevel(getattr(logging, os.getenv("AGENT_LOG_LEVEL", "DEBUG").upper(), logging.DEBUG))
+
+
+def _safe_debug_text(value) -> str:
+    text = str(value)
+    text = re.sub(r"(?i)(Bearer\s+)\S+", r"\1<redacted>", text)
+    text = re.sub(r"(?i)((?:ckey|cvalue|token|password)[\"']?\s*[:=]\s*[\"']?)[^&\s\"',}]+",
+                  r"\1<redacted>", text)
+    return text[:1000]
 
 # ── i18n: Lag = VIET | ENG | KOR | CHINA ───────────────────────────────────────
 _SUPPORTED_LAGS = ("VIET", "ENG", "KOR", "CHINA")
@@ -599,21 +626,51 @@ def _t(key: str, **kwargs) -> str:
 
 # ── HTTP client GDT ────────────────────────────────────────────────────────────
 # curl_cffi impersonate Chrome TLS/JA3 — httpx bị GDT WAF chặn (403 hành vi không hợp lệ).
+# IPRESOLVE_V4: tránh kẹt DNS IPv6 (fe80::…) trên máy KH khiến Resolving timed out ~10s
+# trong khi nslookup/curl.exe Windows vẫn resolve IPv4 bình thường.
 _gdt_verify = GDT_CA_BUNDLE if GDT_CA_BUNDLE else True
+_CURL_IPRESOLVE_V4 = 1
 _gdt = AsyncSession(
     impersonate=_GDT_IMPERSONATE,
     verify=_gdt_verify,
     timeout=10,
     max_clients=max(5, MAX_CONCURRENT),
+    curl_options={CurlOpt.IPRESOLVE: _CURL_IPRESOLVE_V4},
 )
 
 
 class _GDTTransportError(RuntimeError):
     """Lỗi mạng/protocol có thể thử lại với page size nhỏ hơn."""
 
+
+class _GDTRequestPacer:
+    """Chung toàn agent: hai request GDT bắt đầu cách nhau ít nhất 5 giây."""
+
+    def __init__(self, interval: float = 5.0):
+        self.interval = interval
+        # Python 3.8 binds locks to the loop at construction time.
+        # The server loop runs in a background thread, after module import.
+        self.lock: Optional[asyncio.Lock] = None
+        self.last_started: Optional[float] = None
+
+    async def wait(self) -> None:
+        if self.lock is None:
+            self.lock = asyncio.Lock()
+        async with self.lock:
+            if self.last_started is not None:
+                delay = self.interval - (time.monotonic() - self.last_started)
+                if delay > 0:
+                    log.debug("GDT chờ lượt request %.3fs", delay)
+                    await asyncio.sleep(delay)
+            self.last_started = time.monotonic()
+
+
+_gdt_request_pacer = _GDTRequestPacer()
+_gdt_request_reserved = contextvars.ContextVar("gdt_request_reserved", default=False)
+
 # ── Token cache: username → (token, cached_at, credential_fingerprint) ─────────
 _token_cache: dict[str, tuple[str, datetime, str]] = {}
-_token_lock = asyncio.Lock()
+_token_lock: Optional[asyncio.Lock] = None
 
 # ── Semaphore giới hạn số request GDT đồng thời ───────────────────────────────
 _gdt_sem: asyncio.Semaphore
@@ -786,18 +843,22 @@ async def _get_captcha() -> tuple[str, str]:
     key, captcha_text = "", ""
     for _ in range(10):
         try:
+            await _gdt_request_pacer.wait()
             r = await _gdt.get(f"{GDT_BASE}/captcha", headers=_gdt_headers())
+            log.debug("GDT CAPTCHA HTTP %d", r.status_code)
             r.raise_for_status()
             data = r.json()
             key = data["key"]
             captcha_text = _solve_svg_captcha(data["content"])
-            if "-" not in captcha_text:
+            if key and len(captcha_text) == 6 and "-" not in captcha_text:
+                log.debug("GDT CAPTCHA sẵn sàng: có key=%s, số ký tự=%d", bool(key), len(captcha_text))
                 return key, captcha_text
-            log.debug("Captcha chưa rõ (%s), thử lại...", captcha_text)
+            log.debug("Bỏ CAPTCHA không hợp lệ: số ký tự=%d, có ký tự chưa rõ=%s; lấy mã mới",
+                      len(captcha_text), "-" in captcha_text)
         except Exception as e:
             log.error("Lấy captcha lỗi: %s", e)
             return "", ""
-    return key, captcha_text
+    return "", ""
 
 
 async def _gdt_login(username: str, password: str) -> Optional[str]:
@@ -805,6 +866,7 @@ async def _gdt_login(username: str, password: str) -> Optional[str]:
     subject = _log_subject(username)
     # Warm-up cookie F5/WAF giống trình duyệt mở trang trước khi login
     try:
+        await _gdt_request_pacer.wait()
         await _gdt.get(
             "https://hoadondientu.gdt.gov.vn/",
             headers=_gdt_headers(Accept="text/html,application/xhtml+xml"),
@@ -819,7 +881,11 @@ async def _gdt_login(username: str, password: str) -> Optional[str]:
             message=_t("logging_in", attempt=attempt),
         )
         key, value = await _get_captcha()
+        if not key or len(value) != 6 or "-" in value:
+            log.warning("[%s] Không có CAPTCHA đủ 6 ký tự, lấy mã mới trước khi đăng nhập", subject)
+            continue
         try:
+            await _gdt_request_pacer.wait()
             r = await _gdt.post(
                 f"{GDT_BASE}/security-taxpayer/authenticate",
                 json={"username": username, "password": password,
@@ -835,6 +901,8 @@ async def _gdt_login(username: str, password: str) -> Optional[str]:
                 d = r.json()
             except Exception:
                 d = {}
+            log.debug("[%s] Authenticate lần %d/5 HTTP %d message=%s",
+                      subject, attempt, r.status_code, _safe_debug_text(d.get("message", "")))
             if "token" in d:
                 log.info("[%s] Đăng nhập GDT OK (lần %d)", subject, attempt)
                 return d["token"]
@@ -857,6 +925,9 @@ async def _gdt_login(username: str, password: str) -> Optional[str]:
 
 
 async def _get_token(username: str, password: str) -> Optional[str]:
+    global _token_lock
+    if _token_lock is None:
+        _token_lock = asyncio.Lock()
     fingerprint = _credential_fingerprint(username, password)
     async with _token_lock:
         cached = _token_cache.get(username)
@@ -866,8 +937,10 @@ async def _get_token(username: str, password: str) -> Optional[str]:
                 hmac.compare_digest(fingerprint, cached_fingerprint)
                 and (datetime.now() - ts).total_seconds() < 22 * 3600
             ):
+                log.debug("[%s] Dùng token cache", _log_subject(username))
                 return token
             _token_cache.pop(username, None)
+        log.debug("[%s] Đăng nhập lấy token mới", _log_subject(username))
         token = await _gdt_login(username, password)
         if token:
             _token_cache[username] = (token, datetime.now(), fingerprint)
@@ -879,9 +952,37 @@ async def _read_gdt_json(url: str, headers: dict) -> tuple[int, Optional[dict]]:
     Đọc response theo từng chunk để có thể cứu một JSON đã nhận đủ dữ liệu khi
     GDT quên gửi chunk kết thúc trước lúc đóng socket.
     """
-    async with _gdt.stream("GET", url, headers=headers) as response:
+    # Tạm chờ không giới hạn cho danh sách MTT do GDT phản hồi chậm.
+    request_options = {}
+    if any(f"/sco-query/invoices/{endpoint}?" in url
+           for endpoint in ("sold", "purchase")):
+        request_options["timeout"] = None
+    if "/invoices/detail?" in url and DETAIL_REQUEST_TIMEOUT == 0:
+        request_options["timeout"] = None
+    if not _gdt_request_reserved.get():
+        await _gdt_request_pacer.wait()
+    request_id = headers.get("request-id", "")
+    started = time.monotonic()
+    log.debug("[%s] GDT GET %s", request_id, _safe_debug_text(url))
+    async with _gdt.stream("GET", url, headers=headers, **request_options) as response:
+        log.debug("[%s] GDT HTTP %d headers sau %.3fs",
+                  request_id, response.status_code, time.monotonic() - started)
+        if response.status_code >= 400:
+            error_chunks = []
+            async for chunk in response.aiter_content():
+                error_chunks.append(chunk)
+                if sum(map(len, error_chunks)) >= 8192:
+                    break
+            try:
+                error_data = json.loads(b"".join(error_chunks))
+            except (ValueError, UnicodeDecodeError):
+                error_data = {}
+            message = error_data.get("message", error_data.get("error", "")) if isinstance(error_data, dict) else ""
+            log.warning("[%s] GDT HTTP %d sau %.3fs message=%s URL=%s",
+                        request_id, response.status_code, time.monotonic() - started,
+                        _safe_debug_text(message), _safe_debug_text(url))
         if response.status_code in (401, 429):
-            return response.status_code, None
+            return response.status_code, error_data if isinstance(error_data, dict) else None
 
         response.raise_for_status()
         chunks: list[bytes] = []
@@ -900,7 +1001,12 @@ async def _read_gdt_json(url: str, headers: dict) -> tuple[int, Optional[dict]]:
             )
             return response.status_code, data
 
-        return response.status_code, json.loads(b"".join(chunks))
+        data = json.loads(b"".join(chunks))
+        log.debug("[%s] GDT hoàn thành HTTP %d sau %.3fs, bytes=%d, số HĐ=%s, còn trang=%s",
+                  request_id, response.status_code, time.monotonic() - started,
+                  sum(map(len, chunks)), len(data.get("datas") or []) if isinstance(data, dict) and "datas" in data else "-",
+                  bool(data.get("state")) if isinstance(data, dict) else False)
+        return response.status_code, data
 
 
 async def _gdt_get(
@@ -923,7 +1029,24 @@ async def _gdt_get(
                         "End-Point": "/tra-cuu/tra-cuu-hoa-don",
                     }
                 )
-                status_code, data = await _read_gdt_json(url, headers)
+                request_url = url
+                is_invoice_list = any(
+                    f"/{source}/invoices/{endpoint}?" in url
+                    for source in ("query", "sco-query")
+                    for endpoint in ("sold", "purchase")
+                )
+                if is_invoice_list:
+                    key, value = await _get_captcha()
+                    if not key or len(value) != 6 or "-" in value:
+                        raise RuntimeError("Không lấy được CAPTCHA tra cứu hóa đơn")
+                    request_url += "&" + urlencode({"ckey": key, "cvalue": value})
+                log.debug("[%s] Danh sách lần %d/%d login_round=%d CAPTCHA=%s URL=%s",
+                          subject, attempt + 1, max_attempts, login_round + 1,
+                          is_invoice_list, _safe_debug_text(request_url))
+                status_code, data = await _read_gdt_json(request_url, headers)
+                if (is_invoice_list and isinstance(data, dict)
+                        and "captcha" in str(data.get("message", "")).lower()):
+                    raise RuntimeError("CAPTCHA tra cứu hóa đơn không hợp lệ")
 
                 if status_code == 429:
                     wait = 5 * (2 ** attempt)
@@ -1037,6 +1160,8 @@ async def _gdt_get_detail(
         token_expired = False
 
         for attempt in range(DETAIL_MAX_ATTEMPTS):
+            log.debug("[%s] Detail lần %d/%d login_round=%d URL=%s",
+                      subject, attempt + 1, DETAIL_MAX_ATTEMPTS, login_round + 1, _safe_debug_text(url))
             async def _request_once() -> tuple[int, Optional[dict]]:
                 headers = _gdt_headers(**{
                     "Authorization": f"Bearer {token}",
@@ -1044,10 +1169,16 @@ async def _gdt_get_detail(
                 })
                 # Hold a semaphore slot only for the actual HTTP request.
                 async with _gdt_sem:
-                    return await asyncio.wait_for(
-                        _read_gdt_json(url, headers),
-                        timeout=DETAIL_REQUEST_TIMEOUT,
-                    )
+                    # Thời gian đợi lượt không tính vào timeout HTTP detail.
+                    await _gdt_request_pacer.wait()
+                    reservation = _gdt_request_reserved.set(True)
+                    try:
+                        return await asyncio.wait_for(
+                            _read_gdt_json(url, headers),
+                            timeout=DETAIL_REQUEST_TIMEOUT if DETAIL_REQUEST_TIMEOUT > 0 else None,
+                        )
+                    finally:
+                        _gdt_request_reserved.reset(reservation)
 
             try:
                 await gate.wait_ready()
@@ -1096,6 +1227,10 @@ async def _gdt_get_detail(
                 break
 
             if not isinstance(data, dict) or "path" in data:
+                log.warning("[%s] Detail phản hồi không hợp lệ HTTP %d message=%s URL=%s",
+                            subject, status_code,
+                            _safe_debug_text(data.get("message", "") if isinstance(data, dict) else type(data).__name__),
+                            _safe_debug_text(url))
                 raise RuntimeError(_t("detail_invalid"))
             gate.on_success()
             return data
@@ -1126,6 +1261,7 @@ async def _gdt_get_bytes(
                         "End-Point": "/tra-cuu/tra-cuu-hoa-don",
                     }
                 )
+                await _gdt_request_pacer.wait()
                 r = await _gdt.get(url, headers=headers)
 
                 if r.status_code == 429:
@@ -1154,6 +1290,45 @@ async def _gdt_get_bytes(
                 await asyncio.sleep(min(2 ** attempt, 8))
 
     raise RuntimeError(_t("token_expired"))
+
+
+async def _fetch_list_ranges(
+    base_url: str, query: str, username: str, password: str, **kwargs
+) -> list:
+    """MTT: tối đa 10 ngày lịch mỗi khoảng, phân trang độc lập."""
+    if "/sco-query/" not in base_url:
+        return await _fetch_all_pages(base_url, query, username, password, **kwargs)
+    match = re.search(r"tdlap=ge=([^;]+);tdlap=le=([^;&]+)", query)
+    if not match:
+        raise ValueError("Thiếu khoảng ngày tra cứu MTT")
+    start = datetime.strptime(match.group(1), "%d/%m/%YT%H:%M:%S")
+    end = datetime.strptime(match.group(2), "%d/%m/%YT%H:%M:%S")
+    results = []
+    while start <= end:
+        chunk_end = min(end, start.replace(hour=23, minute=59, second=59) + timedelta(days=9))
+        chunk_query = (
+            query[:match.start()]
+            + f"tdlap=ge={start:%d/%m/%YT%H:%M:%S};tdlap=le={chunk_end:%d/%m/%YT%H:%M:%S}"
+            + query[match.end():]
+        )
+        errors = kwargs.get("source_errors")
+        error_count = len(errors) if errors is not None else 0
+        try:
+            results.extend(await _fetch_all_pages(
+                base_url, chunk_query, username, password, **kwargs
+            ))
+        except Exception as exc:
+            if not results:
+                raise
+            # Giữ các khoảng đã tải thành công khi khoảng sau gặp lỗi.
+            if errors is not None:
+                errors.append({"reason_code": "GDT_TRANSPORT_ERROR"
+                               if isinstance(exc, _GDTTransportError) else "GDT_REQUEST_ERROR"})
+            break
+        if errors is not None and len(errors) > error_count:
+            break
+        start = chunk_end + timedelta(seconds=1)
+    return results
 
 
 async def _fetch_all_pages(
@@ -1201,19 +1376,39 @@ async def _fetch_all_pages(
             ),
         )
         url = base_url + query + (f"&state={state}" if state else "")
+        # MTT mỗi trang cần captcha mới (OCR dễ sai) → cho thử nhiều hơn nguồn thường.
+        page_attempts = 5 if "/sco-query/" in base_url else 3
         try:
             async with _gdt_sem:
-                # Tối đa 3 lần thử / trang. Nếu vẫn lỗi kết nối, chuyển lỗi lên
-                # nơi gọi để quyết định dừng hay bỏ qua theo từng nguồn.
-                resp = await _gdt_get(url, username, password, max_attempts=3)
-        except _GDTTransportError as e:
+                resp = await _gdt_get(
+                    url, username, password, max_attempts=page_attempts
+                )
+        except Exception as e:
+            reason = (
+                "GDT_TRANSPORT_ERROR"
+                if isinstance(e, _GDTTransportError)
+                else "GDT_REQUEST_ERROR"
+            )
             log.error(
-                "[%s] GDT lỗi kết nối danh sách [%s] trang %d sau 3 lần thử: %s",
+                "[%s] GDT lỗi danh sách [%s] trang %d sau %d lần thử: %s",
                 _log_subject(username),
                 phase_label,
                 page,
+                page_attempts,
                 e,
             )
+            # Đã có trang trước thì giữ lại; chỉ fail cứng khi trang 1 cũng lỗi.
+            if results and source_errors is not None:
+                source_errors.append({"reason_code": reason, "page": page})
+                log.warning(
+                    "[%s] Giữ %d HĐ đã tải từ [%s], bỏ phân trang từ trang %d: %s",
+                    _log_subject(username),
+                    len(results),
+                    phase_label,
+                    page,
+                    e,
+                )
+                break
             raise
         if not isinstance(resp, dict):
             if source_errors is not None:
@@ -1322,7 +1517,7 @@ async def _fetch_invoice_list_core(
         total_counter[0] = len(all_items)
         source_errors: list[dict] = []
         try:
-            page_items = await _fetch_all_pages(
+            page_items = await _fetch_list_ranges(
                 f"{GDT_BASE}/{prefix}/invoices/{endpoint}",
                 query,
                 username,
@@ -1440,6 +1635,9 @@ async def _fetch_invoice_details_core(
             # new clients can selectively resubmit only failed items.
             result["detail_error_code"] = error_code
         results[index] = result
+        log.debug("[%s] Detail %d/%d HĐ=%s-%s kết quả=%s",
+                  _log_subject(username), done_count, total,
+                  inv.get("khhdon", ""), inv.get("shdon", ""), error_code or "OK")
         current = f"{inv.get('khhdon', '')}-{inv.get('shdon', '')}"
         _set_progress(
             username,
@@ -1490,6 +1688,9 @@ async def _fetch_invoice_details_core(
                         "[%s] Không lấy được chi tiết HĐ (%s)",
                         _log_subject(username), type(exc).__name__,
                     )
+                    log.error("[%s] Detail thất bại URL=%s exception=%s: %s\n%s",
+                              _log_subject(username), _safe_debug_text(url), type(exc).__name__,
+                              _safe_debug_text(exc), "".join(traceback.format_tb(exc.__traceback__)))
                     _record(index, None, "DETAIL_FETCH_FAILED")
             finally:
                 queue.task_done()
@@ -1526,6 +1727,15 @@ _SECURITY_RESPONSE_HEADERS = {
     "Referrer-Policy": "no-referrer",
 }
 
+# CORS cho AMnote Web (browser → 127.0.0.1:8099). Vẫn chỉ nhận peer loopback.
+_CORS_HEADERS = {
+    "Access-Control-Allow-Origin": "*",
+    "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
+    "Access-Control-Allow-Headers": "Content-Type, X-Agent-Key",
+    "Access-Control-Allow-Private-Network": "true",
+    "Access-Control-Max-Age": "86400",
+}
+
 
 @web.middleware
 async def security_middleware(
@@ -1542,14 +1752,20 @@ async def security_middleware(
                 return web.json_response(
                     {"success": False, "error": _t("localhost_only")},
                     status=403,
-                    headers=_SECURITY_RESPONSE_HEADERS,
+                    headers={**_SECURITY_RESPONSE_HEADERS, **_CORS_HEADERS},
                 )
         except ValueError:
             return web.json_response(
                 {"success": False, "error": _t("client_addr_unknown")},
                 status=403,
-                headers=_SECURITY_RESPONSE_HEADERS,
+                headers={**_SECURITY_RESPONSE_HEADERS, **_CORS_HEADERS},
             )
+
+    if request.method == "OPTIONS":
+        return web.Response(
+            status=204,
+            headers={**_SECURITY_RESPONSE_HEADERS, **_CORS_HEADERS},
+        )
 
     try:
         await asyncio.wait_for(_http_sem.acquire(), timeout=HTTP_QUEUE_TIMEOUT)
@@ -1557,7 +1773,7 @@ async def security_middleware(
         return web.json_response(
             {"success": False, "error": _t("agent_overloaded")},
             status=503,
-            headers={**_SECURITY_RESPONSE_HEADERS, "Retry-After": "2"},
+            headers={**_SECURITY_RESPONSE_HEADERS, **_CORS_HEADERS, "Retry-After": "2"},
         )
 
     try:
@@ -1566,6 +1782,7 @@ async def security_middleware(
         _http_sem.release()
 
     response.headers.update(_SECURITY_RESPONSE_HEADERS)
+    response.headers.update(_CORS_HEADERS)
     return response
 
 
@@ -1577,6 +1794,8 @@ async def handle_health(request: web.Request) -> web.Response:
         "max_concurrent": MAX_CONCURRENT,
         "detail_workers": min(DETAIL_WORKERS, MAX_CONCURRENT),
         "detail_max_attempts": DETAIL_MAX_ATTEMPTS,
+        "detail_request_timeout": DETAIL_REQUEST_TIMEOUT,
+        "gdt_request_interval": _gdt_request_pacer.interval,
         "gdt_page_size":  GDT_PAGE_SIZE,
         "active_jobs":    len(_active_usernames),
     })
@@ -2318,18 +2537,28 @@ def _run_tray() -> None:
 # ══════════════════════════════════════════════════════════════════════════════
 
 async def _amain() -> None:
-    global _gdt_sem, _http_sem
+    global _gdt_sem, _http_sem, _token_lock, _gdt_request_pacer
+    _token_lock = asyncio.Lock()
+    _gdt_request_pacer = _GDTRequestPacer()
     _gdt_sem = asyncio.Semaphore(MAX_CONCURRENT)
     _http_sem = asyncio.Semaphore(MAX_HTTP_CONCURRENT)
 
     log.info("=" * 55)
     log.info("AMnote GDT")
+    log.info(
+        "  Version       : %s (MTT keep partial pages; captcha 5 retries/page; 5s pacing; IPv4 resolve)",
+        _get_app_version(),
+    )
+    log.debug("Server loop=%s thread=%s", id(asyncio.get_running_loop()), threading.current_thread().name)
     log.info("  Port          : %d", AGENT_PORT)
     log.info("  Max concurrent: %d", MAX_CONCURRENT)
     log.info("  Detail workers: %d", min(MAX_CONCURRENT, DETAIL_WORKERS))
-    log.info("  Detail retries: %d attempts, %.1fs timeout", DETAIL_MAX_ATTEMPTS, DETAIL_REQUEST_TIMEOUT)
+    log.info("  Detail retries: %d attempts, timeout=%s", DETAIL_MAX_ATTEMPTS,
+             f"{DETAIL_REQUEST_TIMEOUT:.1f}s" if DETAIL_REQUEST_TIMEOUT > 0 else "tắt (chờ GDT)")
     log.info("  GDT page size : %d", GDT_PAGE_SIZE)
     log.info("  Max HTTP      : %d", MAX_HTTP_CONCURRENT)
+    if GDT_CA_BUNDLE:
+        log.info("  GDT CA bundle : %s", GDT_CA_BUNDLE)
     log.info("  Log file      : %s", _log_file)
     log.info("=" * 55)
 
@@ -2357,7 +2586,11 @@ async def _amain() -> None:
 
 
 def _server_thread() -> None:
-    asyncio.run(_amain())
+    try:
+        asyncio.run(_amain())
+    except Exception:
+        log.exception("Server thread bị lỗi và dừng")
+        raise
 
 
 if __name__ == "__main__":

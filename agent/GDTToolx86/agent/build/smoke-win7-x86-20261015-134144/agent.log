@@ -1,0 +1,12 @@
+2026-10-15 13:41:45 [INFO] =======================================================
+2026-10-15 13:41:45 [INFO] AMnote GDT
+2026-10-15 13:41:45 [INFO]   Port          : 60377
+2026-10-15 13:41:45 [INFO]   Max concurrent: 10
+2026-10-15 13:41:45 [INFO]   Detail workers: 3
+2026-10-15 13:41:45 [INFO]   Detail retries: 2 attempts, 25.0s timeout
+2026-10-15 13:41:45 [INFO]   GDT page size : 30
+2026-10-15 13:41:45 [INFO]   Max HTTP      : 10
+2026-10-15 13:41:45 [INFO]   Log file      : D:\AMNOTE\GDTToolx86\agent\build\smoke-win7-x86-20261015-134144\agent.log
+2026-10-15 13:41:45 [INFO] =======================================================
+2026-10-15 13:41:45 [INFO] Agent sẵn sàng tại http://127.0.0.1:60377
+2026-10-15 13:41:45 [INFO] System tray icon đã khởi động

@@ -12,6 +12,9 @@ import local_agent as agent
 class InvoiceListTransportTests(unittest.IsolatedAsyncioTestCase):
     async def asyncSetUp(self):
         agent._gdt_sem = asyncio.Semaphore(10)
+        captcha = patch.object(agent, "_get_captcha", new=AsyncMock(return_value=("key", "abc123")))
+        captcha.start()
+        self.addCleanup(captcha.stop)
 
     async def test_pos_transport_failure_after_three_attempts_keeps_other_sources(self):
         for inv_type in (0, 1):

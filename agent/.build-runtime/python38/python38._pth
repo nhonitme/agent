@@ -1,0 +1,5 @@
+python38.zip
+.
+../../.venv-win7/Lib/site-packages
+../..
+import site
